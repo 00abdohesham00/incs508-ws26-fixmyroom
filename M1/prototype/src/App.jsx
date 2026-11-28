@@ -70,7 +70,7 @@ function App() {
     </aside>
     {mobileNav && <div className="scrim" onClick={() => setMobileNav(false)}/>}
     <main className="main-area">
-      <header className="topbar"><button className="mobile-menu" onClick={() => setMobileNav(true)}><Menu/></button><div className="breadcrumb">Workspace <span>/</span> <strong>{page}</strong></div><div className="top-actions"><span className="date-label"><CalendarDays size={15}/> Friday, 28 November 2026</span><button className="icon-btn" aria-label="Notifications"><Bell size={18}/><i/></button><div className="top-avatar">SK</div></div></header>
+      <header className="topbar"><button className="mobile-menu" onClick={() => setMobileNav(true)}><Menu/></button><div className="breadcrumb">Workspace <span>/</span> <strong>{page}</strong></div><div className="top-actions"><span className="date-label"><CalendarDays size={15}/> Saturday, 28 November 2026</span><button className="icon-btn" aria-label="Notifications"><Bell size={18}/><i/></button><div className="top-avatar">SK</div></div></header>
       <div className="content">
         {page === 'Overview' && <Overview requests={requests} openCount={openCount} urgentCount={urgentCount} closedCount={closedCount} onNew={() => setShowNew(true)} onView={() => setPage('Requests')} onSelect={setSelected}/>}
         {page === 'Requests' && <section><div className="page-heading"><div><div className="eyebrow">MAINTENANCE WORKSPACE</div><h1>Maintenance requests</h1><p>Review, prioritize and coordinate reported issues.</p></div><button className="primary-btn" onClick={() => setShowNew(true)}><Plus size={17}/> New request</button></div>
