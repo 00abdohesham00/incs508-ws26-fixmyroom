@@ -3,8 +3,9 @@ import {
   Activity, AlertCircle, ArrowDownRight, ArrowUpRight, BarChart3, Bell,
   Building2, CalendarDays, Check, ChevronDown, ClipboardList, Clock3,
   FilePlus2, Filter, Home, LayoutDashboard, LogOut, Menu, Plus, Search,
-  Settings, ShieldCheck, Users, Wrench, X
+  Settings, ShieldCheck, Tag, Users, Wrench, X
 } from 'lucide-react';
+import { FEATURES, TRACE } from './trace.js';
 
 const seed = [
   { id: 'FM-1048', title: 'Water leaking under kitchen sink', building: 'Building A', room: 'A-204', category: 'Plumbing', priority: 'Urgent', status: 'In progress', resident: 'Maya Schmidt', assigned: 'Dariusz Nowak', created: '2026-11-27', due: '2026-11-28', description: 'Water is collecting in the cabinet below the shared kitchen sink.', notes: 'Please check the pipe connection.' },
@@ -35,6 +36,9 @@ function App() {
   const [selected, setSelected] = useState(null);
   const [form, setForm] = useState(initialForm);
   const [mobileNav, setMobileNav] = useState(false);
+  const [showTags, setShowTags] = useState(() => { try { return localStorage.getItem('fixmyroom-show-tags') !== 'false'; } catch { return true; } });
+
+  useEffect(() => { document.body.classList.toggle('hide-req-tags', !showTags); try { localStorage.setItem('fixmyroom-show-tags', String(showTags)); } catch {} }, [showTags]);
 
   useEffect(() => { localStorage.setItem('fixmyroom-requests', JSON.stringify(requests)); }, [requests]);
   const openCount = requests.filter(r => r.status !== 'Closed').length;
@@ -58,7 +62,8 @@ function App() {
   const navItems = [
     { label: 'Overview', icon: LayoutDashboard },
     { label: 'Requests', icon: ClipboardList, count: openCount },
-    { label: 'Reports', icon: BarChart3 }
+    { label: 'Reports', icon: BarChart3 },
+    { label: 'Traceability', icon: Tag }
   ];
 
   return <div className="app-shell">
@@ -70,7 +75,7 @@ function App() {
     </aside>
     {mobileNav && <div className="scrim" onClick={() => setMobileNav(false)}/>}
     <main className="main-area">
-      <header className="topbar"><button className="mobile-menu" onClick={() => setMobileNav(true)}><Menu/></button><div className="breadcrumb">Workspace <span>/</span> <strong>{page}</strong></div><div className="top-actions"><span className="date-label"><CalendarDays size={15}/> Saturday, 28 November 2026</span><button className="icon-btn" aria-label="Notifications"><Bell size={18}/><i/></button><div className="top-avatar">SK</div></div></header>
+      <header className="topbar"><button className="mobile-menu" onClick={() => setMobileNav(true)}><Menu/></button><div className="breadcrumb">Workspace <span>/</span> <strong>{page}</strong></div><div className="top-actions"><button className={`tag-toggle ${showTags ? 'on' : ''}`} onClick={() => setShowTags(v => !v)} title="Show or hide R01–R15 badges in the interface"><Tag size={14}/> Requirement tags: {showTags ? 'on' : 'off'}</button><span className="date-label"><CalendarDays size={15}/> Saturday, 28 November 2026</span><button className="icon-btn" aria-label="Notifications"><Bell size={18}/><i/></button><div className="top-avatar">SK</div></div></header>
       <div className="content">
         {page === 'Overview' && <Overview requests={requests} openCount={openCount} urgentCount={urgentCount} closedCount={closedCount} onNew={() => setShowNew(true)} onView={() => setPage('Requests')} onSelect={setSelected}/>}
         {page === 'Requests' && <section><div className="page-heading"><div><div className="eyebrow">MAINTENANCE WORKSPACE</div><h1>Maintenance requests</h1><p>Review, prioritize and coordinate reported issues.</p></div><button className="primary-btn" onClick={() => setShowNew(true)}><Plus size={17}/> New request</button></div>
@@ -78,6 +83,7 @@ function App() {
           <RequestTable requests={filtered} onSelect={setSelected}/><div className="table-foot">Showing <strong>{filtered.length}</strong> of <strong>{requests.length}</strong> requests</div>
         </section>}
         {page === 'Reports' && <Reports requests={requests} openCount={openCount} closedCount={closedCount}/>}
+        {page === 'Traceability' && <Traceability/>}
       </div>
       <footer>FixMyRoom prototype <span>•</span> Illustrative data — not a live maintenance service</footer>
     </main>
@@ -119,6 +125,14 @@ function Reports({requests,openCount,closedCount}) {
     <div className="stats-grid"><Stat icon={ClipboardList} label="Total requests" value={requests.length} note="All recorded requests" tone="blue"/><Stat icon={Clock3} label="Currently open" value={openCount} note="Not yet closed" tone="orange"/><Stat icon={Check} label="Closed" value={closedCount} note="Marked as completed" tone="green"/><Stat icon={Users} label="Assigned" value={requests.filter(r=>r.assigned!=='Unassigned').length} note="Has a caretaker assigned" tone="purple"/></div>
     <div className="report-grid"><div className="panel"><div className="panel-head"><div><h3>Requests by category</h3><p>Distribution of recorded maintenance issues</p></div></div><div className="category-chart">{groups.map(g=><div className="category-line" key={g.name}><div><span>{g.name}</span><strong>{g.count}</strong></div><div className="bar-track"><i style={{width:`${g.count/max*100}%`}}/></div></div>)}</div></div>
     <div className="panel"><div className="panel-head"><div><h3>Request status</h3><p>Current distribution</p></div></div><div className="status-summary">{statusOptions.map(s=><div key={s}><span className="status-dot" data-status={s}/><span>{s}</span><strong>{requests.filter(r=>r.status===s).length}</strong></div>)}</div><div className="report-note"><AlertCircle size={16}/> Response and completion time metrics require reliable timestamps and agreed measurement definitions. They are not calculated in this prototype.</div></div></div>
+  </section>;
+}
+function Traceability() {
+  const featureName = id => FEATURES.find(f => f.id === id)?.name || '';
+  const filled = TRACE.filter(r => r.where).length;
+  return <section><div className="page-heading"><div><div className="eyebrow">SRS ↔ PROTOTYPE</div><h1>Requirement traceability</h1><p>Where each SRS requirement (R01–R15) is demonstrated in this prototype. Requirement IDs, types and features come from M1/SRS.md.</p></div><div className="report-date"><Tag size={16}/> {filled} / {TRACE.length} traced</div></div>
+    <div className="panel"><div className="table-wrap"><table className="trace-table"><thead><tr><th>ID</th><th>TYPE</th><th>FEATURE</th><th>REQUIREMENT</th><th>WHERE IN PROTOTYPE</th><th>HOW TO DEMO</th></tr></thead><tbody>{TRACE.map(r => <tr key={r.id}><td><span className="req-tag">{r.id}</span></td><td>{r.type ? <Pill>{r.type}</Pill> : <span className="trace-empty">—</span>}</td><td>{r.feature ? <><strong>{r.feature}</strong><small>{featureName(r.feature)}</small></> : <span className="trace-empty">—</span>}</td><td>{r.label || <span className="trace-empty">Not yet filled in</span>}</td><td>{r.where || <span className="trace-empty">—</span>}</td><td>{r.demo || <span className="trace-empty">—</span>}</td></tr>)}</tbody></table></div></div>
+    <div className="report-note"><AlertCircle size={16}/> Badges such as <span className="req-tag">R01</span> appear next to the interface elements that demonstrate each requirement. Use the “Requirement tags” switch in the top bar to show or hide them.</div>
   </section>;
 }
 export default App;

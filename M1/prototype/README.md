@@ -25,6 +25,16 @@ npm run preview
 - Request review, priority adjustment, caretaker assignment, scheduling, status changes, and closure.
 - Summary metrics and simple management reporting.
 
+## Requirement traceability (R01–R15)
+
+- **Traceability page** (sidebar): lists every requirement R01–R15 with its type, feature, where it is shown in the prototype, and how to demo it.
+- **Requirement badges**: small `R01`-style tags next to the UI elements that demonstrate a requirement. Toggle them with **Requirement tags** in the top bar.
+
+How to add a requirement once it is written in `M1/SRS.md`:
+
+1. Fill its row in `src/trace.js` (`feature`, `type`, `label`, `where`, `demo`) and the feature name in `FEATURES`, copying from the SRS.
+2. In the component that demonstrates it, add `import ReqTag from './ReqTag.jsx';` and place `<ReqTag ids={['R01']} />` next to the relevant element.
+
 ## Important assumptions and limitations
 
 - All data is illustrative and stored in the current browser's local storage; there is no server, authentication, email, or multi-user synchronization.
