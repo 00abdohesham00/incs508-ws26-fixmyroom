@@ -13,7 +13,6 @@
 | 3 | Mohamed Amr Mohamed Ahmed Issa | 16002776 | Mohame-Issa |
 | 4 | Emad Ahmed Zakaria Abo-Deif Abdelnaeim | 16002801 | Pending confirmation |
 | 5 | Yousssef Bahaa Elsayed Mostafa Aboelmaaty | 16004367 | Pending confirmation |
-| 6 | Ahmed Sameh Darwish Mostafa Galal Darwish | 16001861 | Pending confirmation |
 
 Please replace the pending usernames with each member's actual GitHub login. Each member must make their own contributions/commits using their own GitHub account as required by the course.
 
