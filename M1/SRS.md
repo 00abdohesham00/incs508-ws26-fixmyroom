@@ -2,8 +2,8 @@
 
 ## Document control
 
-- Field - Student entry -
-
+| Field | Student entry |
+|---|---|
 | System | FixMyRoom |
 | Client / organization | CampusLiving Berlin |
 | Course / semester | Requirements Engineering — Winter 2026 |
@@ -11,9 +11,9 @@
 | Date | [Team to complete] |
 | Authors / reviewers | [Team to complete] |
 
-# 1. Introduction
+## 1. Introduction
 
-# 1.1 Purpose
+### 1.1 Purpose
 [Team-authored content]
 
 ### 1.2 Scope
