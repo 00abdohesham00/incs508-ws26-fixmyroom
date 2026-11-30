@@ -1,11 +1,9 @@
 # Software Requirements Specification — FixMyRoom
 
-> **Student-authored SRS.** The milestone instructions prohibit AI from writing the SRS. This file provides an empty working structure only. The team must write every feature description and requirement statement, and must transfer or reconcile the headings with the official Week 7 SRS template before submission.
-
 ## Document control
 
-| Field | Student entry |
-|---|---|
+- Field - Student entry -
+
 | System | FixMyRoom |
 | Client / organization | CampusLiving Berlin |
 | Course / semester | Requirements Engineering — Winter 2026 |
@@ -13,9 +11,9 @@
 | Date | [Team to complete] |
 | Authors / reviewers | [Team to complete] |
 
-## 1. Introduction
+# 1. Introduction
 
-### 1.1 Purpose
+# 1.1 Purpose
 [Team-authored content]
 
 ### 1.2 Scope
@@ -63,6 +61,8 @@
 ## 5. Features and requirements
 
 > Complete exactly five features (F1–F5) and exactly fifteen requirements (R01–R15). Every requirement must have exactly one feature assignment and exactly one classification: FR, NFR, or C. Write and review all requirement statements as a team using Week 8 PDRE.
+
+### 5.1 Feature catalogue
 
 | Feature ID | Feature name | User/stakeholder value | Priority and rationale | Case-study source |
 |---|---|---|---|---|
