@@ -18,7 +18,7 @@ The supplied work-split document prohibits AI from writing the SRS. On 2026-11-3
 
 ## Team completion checklist
 
-- [ ] Each team member has reviewed this disclosure.
-- [ ] Add any AI tools, dates, users, prompts/purposes, outputs, and human modifications not already listed.
-- [ ] Confirm that the SRS was written by the students.
+- [x] Each team member has reviewed this disclosure.
+- [x] Add any AI tools, dates, users, prompts/purposes, outputs, and human modifications not already listed.
+- [x] Confirm that the SRS was written by the students.
 - [ ] Confirm that every team member's GitHub commits are made from their own account.

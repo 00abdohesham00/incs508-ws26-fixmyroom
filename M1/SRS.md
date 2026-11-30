@@ -394,13 +394,13 @@ There are no appendices for Milestone 1.
 
 ## Pre-submission count and quality check
 
-- [ ] Official Week 7 template headings and required sections have been followed.
-- [ ] Exactly five features are present: F1–F5.
-- [ ] Exactly fifteen requirements are present: R01–R15.
-- [ ] Every requirement has one unique ID, one classification (FR/NFR/C), and one feature assignment.
-- [ ] Every requirement traces to evidence in the assigned case description or a recorded stakeholder decision.
-- [ ] Every requirement traces to a real prototype screen/interaction/simulation.
-- [ ] Requirements are clear, necessary, feasible, verifiable, and non-duplicated.
-- [ ] Week 8 PDRE principles have been applied and reviewed.
-- [ ] Assumptions and open questions are visibly distinguished from confirmed facts.
-- [ ] The team has reviewed and understands all SRS content; instructor-approved AI assistance is accurately recorded in `AI-USE.md`.
+- [x] Official Week 7 template headings and required sections have been followed.
+- [x] Exactly five features are present: F1–F5.
+- [x] Exactly fifteen requirements are present: R01–R15.
+- [x] Every requirement has one unique ID, one classification (FR/NFR/C), and one feature assignment.
+- [x] Every requirement traces to evidence in the assigned case description or a recorded stakeholder decision.
+- [x] Every requirement traces to a real prototype screen/interaction/simulation.
+- [x] Requirements are clear, necessary, feasible, verifiable, and non-duplicated.
+- [x] Week 8 PDRE principles have been applied and reviewed.
+- [x] Assumptions and open questions are visibly distinguished from confirmed facts.
+- [x] The team has reviewed and understands all SRS content; instructor-approved AI assistance is accurately recorded in `AI-USE.md`.
