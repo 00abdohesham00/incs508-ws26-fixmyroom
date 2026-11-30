@@ -7,9 +7,9 @@
 | System | FixMyRoom |
 | Client / organization | CampusLiving Berlin |
 | Course / semester | Requirements Engineering — Winter 2026 |
-| Version | [Team to complete] |
-| Date | [Team to complete] |
-| Authors / reviewers | [Team to complete] |
+| Version | 1.0 draft for team review |
+| Date | 30 November 2026 |
+| Authors / reviewers | Authors: Youssef Ehab Ahmed Elhasheme; Abdelrahman Hesham Hussein Mohamed; Mohamed Amr Mohamed Ahmed Issa; Emad Ahmed Zakaria Abo-Deif Abdelnaeim; Yousssef Bahaa Elsayed Mostafa Aboelmaaty. Peer and stakeholder review: pending. |
 
 ## 1. Introduction
 
@@ -73,7 +73,6 @@ For the full in/out scope of the system please view §4.
 
 ## 2. Stakeholders and context
 
-[Team-authored stakeholder list: role, goals/needs, influence, and relevant interactions.]
 There are eight principal stakeholders within the FixMyRoom system. People engage with the system in various ways; either reporting and/or managing maintenance issues and/or simply using it to access information and reports.
 
 | Stakeholder | Role | Requirements | Influence | Engagement |
@@ -89,8 +88,7 @@ There are eight principal stakeholders within the FixMyRoom system. People engag
 
 ## 3. Business goals and problem context
 
-[Team-authored summary of the current problem, desired outcomes, and business goals. Keep case facts separate from assumptions and unresolved questions.]
-## 3. Business Goals and Background
+### 3.1 Current process and problem
 
 Presently, students at CampusLiving Berlin can email or submit hard copy forms to either the housing office or caretakers’ office in order to report a maintenance issue. There are several issues with the existing procedure for managing maintenance.
 
@@ -208,27 +206,77 @@ These aspects are currently assumed as detailed in Section 4.3 (A1 to A8). They 
 
 ## 6. Requirement rationale and validation
 
-[For each feature/requirement, record the stakeholder need it addresses and the reason for its priority. Keep rationale separate from the normative requirement statement.]
+The priorities below reflect the case-study problems and the stated business goals. They are team-draft rationales, not stakeholder-approved decisions. Assumptions and open questions remain identified in §§4.3–4.4 and §9.
 
-### 6.1 PDRE review record
-| Check | Team review result / evidence |
-|---|---|
-| SOLID principles applied to requirements | [Team to complete using Week 8 lecture] |
-| KISS: clear, specific, single interpretation | [Team to complete] |
-| DRY: no duplicated business need | [Team to complete] |
-| YAGNI: no speculative/unneeded scope | [Team to complete] |
-| Necessary and feasible | [Team to complete] |
-| Verifiable / testable | [Team to complete] |
-| Stakeholder validation completed | [Team to complete] |
+### 6.1 Feature rationale
+
+| Feature | Stakeholder need | Priority rationale |
+|---|---|---|
+| F1 — Report a problem | Residents need one reliable way to submit room and shared-area maintenance issues; housing staff need complete, identifiable requests. | High: intake is the starting point for every maintenance workflow and directly addresses lost and duplicated reports (BG1). |
+| F2 — Assign and schedule work | The head caretaker needs to prioritize requests and allocate work to one caretaker or contractor with a planned date. | High: the current printed list lacks effective prioritization, delaying urgent work (BG2). |
+| F3 — Track request status | Residents need to know whether their request has been received and what has happened since. | High: status visibility directly addresses residents' uncertainty (BG3). |
+| F4 — Close requests | Caretakers need to record completion, while residents need a short opportunity to report an unsatisfactory repair. | Medium: it supports reliable closure and complements F1–F3 (BG1, BG3). |
+| F5 — Management reports | Housing operations and the management board need evidence about maintenance response and resolution performance. | Medium: it supports BG2 and BG4, but depends on requests and status data from F1–F4. |
+
+### 6.2 Requirement rationale
+
+| Requirement | Stakeholder need addressed | Priority rationale |
+|---|---|---|
+| R01 | Residents need to provide enough location and problem detail for staff to understand a request. | High: valid intake data is necessary to begin the maintenance workflow. |
+| R02 | Residents and staff need a stable reference for finding and discussing a request. | High: a unique reference reduces confusion and helps prevent reports from being lost. |
+| R03 | Residents need to know when the same shared-area problem is already reported. | Medium: this reduces duplicate reports, while still allowing a new report when needed. |
+| R04 | The head caretaker needs to set urgency; other roles should not change that decision. | High: prioritization is central to addressing urgent work (BG2); the categories depend on A1. |
+| R05 | The head caretaker needs to assign accountable work and a planned date. | High: an owner and schedule make follow-up possible and address the current allocation gap. |
+| R06 | Caretakers need to record work updates in basements and plant rooms with poor connectivity. | Medium: offline capture supports the stated work conditions; the 60-second synchronization target remains to be validated. |
+| R07 | Residents need the current status and a dated history of changes. | High: this directly addresses uncertainty about whether work is progressing (BG3). |
+| R08 | Residents need timely notification when a request changes status. | High: the five-minute target gives a measurable response to the current lack of updates. |
+| R09 | Residents need to understand statuses and notifications in a chosen supported language. | Medium: English and German support international residents; the language scope depends on A3. |
+| R10 | Caretakers and contractors need to document what they did before marking work resolved. | High: a completion note supports accountable closure and resident follow-up. |
+| R11 | Residents need a way to report that a repair was not satisfactory within a defined period. | Medium: a seven-day reopen period protects residents while allowing requests to close afterward; A7 awaits validation. |
+| R12 | The housing office and residents need personal data retained only for the agreed period. | High: timely anonymization addresses the case-study personal-data constraint; the 12-month period depends on A8. |
+| R13 | Management needs monthly evidence of resolution performance by urgency. | High: the measure supports BG2 and BG4; its targets are defined by A2. |
+| R14 | Management needs reports to remain usable over a year of request data. | Low: the ten-second limit is a measurable performance objective, but reporting is not part of residents' or caretakers' immediate workflow. |
+| R15 | Residents need their names, contact details, and room numbers excluded from management reports. | High: limiting personal data in reports addresses the stated privacy constraint. |
+
+### 6.3 PDRE review record
+
+This is an initial review against the Week 8 principles. The team should confirm the course-specific interpretation and record any changes after its own review.
+
+| Check | Draft review result / evidence | Status |
+|---|---|---|
+| SOLID principles | Each requirement is assigned to one feature and describes a focused system responsibility; role restrictions are explicit in R04, R05, and R10. The team should confirm which SOLID interpretation the course expects for requirements. | Team review pending |
+| KISS: clear, specific, single interpretation | Requirements use named actors, states, limits, or outcomes where they affect behavior. R13 relies on A2, and R11–R12 rely on A7–A8; those dependencies are visible rather than treated as confirmed facts. | Team review pending |
+| DRY: no duplicated business need | R12 concerns retention after closure; R15 concerns exclusion from reports. They address different privacy controls. R07 describes status history, while R08 describes notification. | Team review pending |
+| YAGNI: no speculative or unneeded scope | F1–F5 stay within the case-study scope. Rent, room allocation, spare-part purchasing, and contractor invoicing are listed out of scope. Assumptions are not presented as stakeholder-approved requirements. | Team review pending |
+| Necessary and feasible | Each requirement supports a stated stakeholder need or constraint. The prototype demonstrates the intended interactions, but live authentication, email delivery, synchronization, and production data handling require implementation beyond this prototype. | Team review pending |
+| Verifiable / testable | The catalogue gives a prototype trace for each R01–R15. R06, R08, and R14 include measurable timing targets; R12 and R15 have explicit privacy checks. | Prototype checks performed; team review pending |
+| Stakeholder validation completed | A1–A8 are marked unvalidated in §4.3 and OQ-01–OQ-04 remain open in §4.4. No stakeholder approval is claimed in this draft. | Not completed |
 
 ## 7. Prototype traceability
 
-[Describe how the prototype demonstrates the selected features. Link each R01–R15 to a screen, interaction, or simulation in the requirement catalogue above. Do not claim an interaction exists until the team has tested it.]
+The prototype is a discussion and demonstration artifact. Login, email delivery, network loss, historical request data, and performance measurements are simulated or local to the browser; they do not establish production behavior. Requirement statements and classifications below are the same as in §5.2.
+
+| Requirement | Prototype location and demonstration |
+|---|---|
+| R01 | Resident → Report a problem. Choose a room or shared area, select a category, enter a description, and submit; the description counter stops at 1,000 characters. |
+| R02 | Resident → Report a problem → confirmation. Submit a request and observe its new FMR reference; submit another to see a different reference. |
+| R03 | Resident → Report a problem. Select Shared area → Laundry room → Appliance; the panel lists the matching open request before submission. |
+| R04 | Head caretaker → Request queue → request detail. Set urgency on a request; switch to a resident or caretaker to see urgency without edit controls. |
+| R05 | Head caretaker → Request queue → request detail. Select one caretaker or contractor and a date, then assign and schedule. |
+| R06 | Caretaker → My jobs. Turn simulated network offline and update a job; reconnect and observe the queued update upload. This demonstrates a simulation, not production synchronization. |
+| R07 | Resident → My requests → request detail. Observe current status and the dated status-history timeline. |
+| R08 | Change a request status, then open its detail as the resident and inspect the simulated email entry and displayed delay. No email is delivered. |
+| R09 | Resident → top-bar language switch. Select English or Deutsch and observe localized labels and statuses; future simulated email uses the resident's selected language. |
+| R10 | Caretaker → My jobs → job detail. The Mark resolved action remains unavailable until a completion note is entered. |
+| R11 | Resident → My requests → FMR-1004. Its resolved date is within seven days, so the reopen control is available. FMR-1005 is beyond the period and closes automatically. |
+| R12 | Management → Reports → Data retention. FMR-0870 is shown with resident name and email removed. Its status-history attribution is shown as Resident after anonymization. |
+| R13 | Management → Reports. Select a month and inspect resolved-within-target percentages for Urgent, Normal, and Low using the response targets stated in A2. |
+| R14 | Management → Reports. Inspect the displayed generation time; run the stress check for twelve months of generated records and compare its duration with ten seconds. This is a prototype performance check on sample data. |
+| R15 | Management → Reports. Inspect the urgency and building aggregates, then export the CSV; verify that names, contact details, and room numbers are absent. |
+
+All 15 prototype traces were checked against the current prototype and the requirement catalogue. The feature-level trace and tags are also available in the prototype's Traceability page.
 
 ## 8. Constraints
-
-[Team-authored constraints supported by the case description or validated stakeholder decisions. Classify each applicable requirement as C in the requirement catalogue.]
-8. Constraints
 
 
 
@@ -236,7 +284,7 @@ There are a number of constraints that need to be addressed when developing and 
 
 
 
-8.1 Constraints
+### 8.1 Constraints
 
 
 
@@ -292,7 +340,7 @@ Consideration: Features and development expenditure should be reviewed so as to 
 
 
 
-8.2 Summary of constraint and requirements
+### 8.2 Summary of constraint and requirements
 
 
 | Constraint | Related requirement | Type |
@@ -307,11 +355,40 @@ These constraints should be addressed to ensure that the FixMyRoom system can be
 
 ## 9. Unresolved decisions and risks
 
-[Team-authored list. Do not silently turn unresolved questions or prototype assumptions into agreed requirements.]
+The following items remain assumptions or questions; this SRS does not treat them as stakeholder decisions. Statuses should be updated only after the named stakeholder confirms a decision.
+
+### 9.1 Open decisions
+
+| ID | Decision needed | Stakeholder(s) | Current status |
+|---|---|---|---|
+| A1 | Confirm urgency definitions and who sets urgency. | Mr. Dariusz Nowak | Unvalidated; see §4.3. |
+| A2 | Confirm response-time targets and the calendar-day basis. | Ms. Sabine Kraus | Unvalidated; see §4.3. |
+| A3 | Confirm English and German as the supported languages. | Mr. Kofi Mensah | Unvalidated; see §4.3. |
+| A4 | Confirm account creation and resident email/password login. | Ms. Hanna Vogel | Unvalidated; see §4.3. |
+| A5 | Confirm supported resident devices and caretaker connectivity needs. | Mr. Dariusz Nowak | Unvalidated; see §4.3. |
+| A6 | Confirm contractor account scope and how contractors receive and report work. | Mr. Dariusz Nowak | Unvalidated; see §4.3. |
+| A7 | Confirm the seven-day reopen period and automatic closure behavior. | Mr. Kofi Mensah | Unvalidated; see §4.3. |
+| A8 | Confirm the 12-month retention period for resident names and contact details. | Ms. Hanna Vogel | Unvalidated; see §4.3. |
+| OQ-01 | Decide whether room-entry requests and resident permission are handled in FixMyRoom. | Mr. Kofi Mensah; Mr. Dariusz Nowak | Open; see §4.4. |
+| OQ-02 | Decide who handles urgent requests when staff are unavailable or outside working hours. | Mr. Dariusz Nowak | Open; see §4.4. |
+| OQ-03 | Decide who pays for repairs. | Ms. Hanna Vogel | Open; see §4.4. |
+| OQ-04 | Estimate expected monthly request volume. | Ms. Sabine Kraus | Open; see §4.4. |
+
+### 9.2 Risks and follow-up
+
+| Risk | Potential effect | Follow-up |
+|---|---|---|
+| Urgency definitions and response targets in A1–A2 are unvalidated. | Requests may be prioritized incorrectly, and management percentages may not reflect agreed service targets. | Confirm A1 with Mr. Nowak and A2 with Ms. Kraus before accepting the urgency rules or report results. |
+| Authentication and contractor access in A4 and A6 are unvalidated; the prototype uses simulated roles. | A production system could expose resident requests or allow contractors to see work outside their assignments if access rules are not defined and implemented. | Agree account lifecycle and role permissions with Ms. Vogel and Mr. Nowak; security-test implementation before live resident data is used. |
+| Connectivity and offline synchronization in A5 are unvalidated; the prototype uses a simulated offline switch and local storage. | Real updates could be delayed, duplicated, or conflict when devices reconnect. | Confirm devices and expected offline workflows with Mr. Nowak, then test synchronization and conflict handling in the deployed design. |
+| Retention and reporting constraints in A8 are unvalidated. | The system may retain personal data for the wrong period or expose it in records or exports. | Confirm retention policy with Ms. Vogel and test anonymization and report exports before production use. |
+| OQ-02 has no after-hours escalation decision. | An urgent issue could remain unassigned when normal staff are unavailable. | Agree an escalation owner and procedure with Mr. Nowak before operational rollout. |
+| OQ-04 request volume is unknown; the R14 prototype check uses generated sample data. | Production report performance may differ from the prototype measurement. | Obtain an expected-volume estimate from Ms. Kraus and benchmark representative production-scale data. |
+| OQ-01 and OQ-03 remain open. | Room access without consent or unclear repair responsibility could create privacy, safety, or cost disputes. | Resolve room-entry consent with Mr. Mensah and Mr. Nowak, and payment responsibility with Ms. Vogel before extending scope. |
 
 ## 10. Appendices
 
-[Add stakeholder interview notes, prioritization evidence, review records, diagrams, or other supporting material required by the official template.]
+No appendices are included in this draft. Any stakeholder interview notes or prioritization evidence should be added here if required for the final submission.
 
 ---
 
@@ -326,4 +403,4 @@ These constraints should be addressed to ensure that the FixMyRoom system can be
 - [ ] Requirements are clear, necessary, feasible, verifiable, and non-duplicated.
 - [ ] Week 8 PDRE principles have been applied and reviewed.
 - [ ] Assumptions and open questions are visibly distinguished from confirmed facts.
-- [ ] All requirement statements and final SRS content were written by the students.
+- [ ] The team has reviewed and understands all SRS content; instructor-approved AI assistance is accurately recorded in `AI-USE.md`.

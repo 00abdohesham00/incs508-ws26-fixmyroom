@@ -14,8 +14,8 @@ export const DESCRIPTION_MAX = 1000;            // R01
 export const REOPEN_DAYS = 7;                   // R11
 export const ANONYMISE_MONTHS = 12;             // R12
 
-// ASSUMPTION A2 (SRS §4.3): response-time targets per urgency level, in hours.
-// Placeholder values – change them to whatever the team writes in A2.
+// ASSUMPTION A2 (SRS §4.3): stated targets, not yet validated with the stakeholder.
+// Values are in calendar hours, counted from submission until resolution.
 export const RESPONSE_TARGET_HOURS = { Urgent: 24, Normal: 5 * 24, Low: 14 * 24 };
 
 export const USERS = [
@@ -62,7 +62,9 @@ export function runSystemJobs(requests, langOf, now = new Date()) {
       closed++;
     }
     if (x.status === 'closed' && !x.anonymised && addMonths(x.closedAt, ANONYMISE_MONTHS) < now) {
+      const residentName = x.residentName;
       x = { ...x, anonymised: true, anonymisedAt: now.toISOString(), residentName: 'Anonymised resident', residentEmail: null,
+        history: x.history.map(event => event.by === residentName ? { ...event, by: 'Resident' } : event),
         emails: x.emails.map(e => ({ ...e, to: '[anonymised]', body: '[removed – contained personal data]' })) };
       anonymised++;
     }

@@ -53,6 +53,6 @@ Open the URL Vite prints (normally http://localhost:5173). Production build: `np
 - All data is illustrative and stored in the browser's localStorage. There is no server, no real login and no multi-user sync.
 - E-mails are **simulated**: they are recorded on the request (recipient, language, time sent) instead of being delivered.
 - Offline mode is simulated with a switch. The real browser offline event is also detected.
-- Response-time targets in `src/data.js` are **placeholders** until assumption A2 is written in the SRS.
+- Response-time targets in `src/data.js` match assumption A2 in the SRS. A2 is not yet validated with its stakeholder.
 - Building names, shared areas, people and contractors are demo data, not case facts.
 - The 12 months of report history are generated deterministically for the demo.

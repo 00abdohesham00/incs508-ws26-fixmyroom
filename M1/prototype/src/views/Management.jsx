@@ -53,7 +53,7 @@ export function Reports({ requests, onRetention }) {
           <div className="table-wrap"><table><thead><tr><th>URGENCY</th><th>TARGET (A2)</th><th>RESOLVED</th><th>WITHIN TARGET</th><th>% WITHIN TARGET</th></tr></thead>
             <tbody>{rep.rows.map(r => <tr key={r.urgency}><td><UrgencyPill urgency={r.urgency}/></td><td>{hoursText(r.targetHours)}</td><td>{r.resolved}</td><td>{r.within}</td>
               <td>{r.percent === null ? '—' : <div className="pct-cell"><div className="bar-track"><i className={r.urgency.toLowerCase()} style={{ width: `${r.percent}%` }}/></div><strong>{r.percent}%</strong></div>}</td></tr>)}</tbody></table></div>
-          <div className="report-note"><AlertCircle size={16}/> Targets are placeholders for assumption A2 in the SRS ({Object.entries(RESPONSE_TARGET_HOURS).map(([u, h]) => `${u} ${hoursText(h)}`).join(', ')}). Change them in src/data.js to match A2.</div>
+          <div className="report-note"><AlertCircle size={16}/> Targets follow assumption A2 in M1/SRS.md ({Object.entries(RESPONSE_TARGET_HOURS).map(([u, h]) => `${u} ${hoursText(h)}`).join(', ')}). A2 is awaiting stakeholder confirmation.</div>
         </div>
         <div className="panel"><div className="panel-head"><div><h3>By building</h3><p>Resolved requests in {monthName(rep.month)}</p></div><ReqTag ids={['R15']}/></div>
           <div className="status-summary">{rep.byBuilding.map(b => <div key={b.building}><span className="status-dot"/><span>{b.building}</span><strong>{b.resolved}</strong></div>)}</div>
