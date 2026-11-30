@@ -14,16 +14,62 @@
 ## 1. Introduction
 
 ### 1.1 Purpose
-[Team-authored content]
+Residents of the dorms provided by CampusLiving Berlin have been facing problems reporting issues with their dorms. These problems include, but are not limited to, lost reports, unorganized and unprioritized listings of problems, and uncertainty about whether a problem is being fixed or not.
+
+This documentation describes a system in the form of an application named "FixMyRoom" that residents and staff share, where residents can post about issues they are suffering from in the dorms. A head caretaker can assign work to caretakers or external contractors, and they can view these problems. After fixing them, they can write a report about the problem and mark a request as solved/finished.
+
+This document is intended for the following readers:
+
+* Ms. Sabine Kraus, head of housing operations, the client and budget owner
+* Mr. Dariusz Nowak, head caretaker
+* Ms. Hanna Vogel, housing office, tenancy and costs
+* Mr. Kofi Mensah, chair of the residents' council
+* CampusLiving management board
+* Dr. John Zaki, Course instructor
+* Youssef Ehab Ahmed Elhasheme, Development team
+* Abdelrahman Hesham Hussein Mohamed, Development team
+* Mohamed Amr Mohamed Ahmed Issa, Development team
+* Emad Ahmed Zakaria Abo-Deif Abdelnaeim, Development team
+* Yousssef Bahaa Elsayed Mostafa Aboelmaaty, Development team
 
 ### 1.2 Scope
-[Team-authored content. State what is included and excluded in this release.]
+FixMyRoom is created with the intention of covering the problems mentioned in 1.1 which are:
+
+* F1- Allow for residents to report problems in dorm rooms, kitchens, bathrooms, etc.
+* F2- Allow the head caretaker to assign and schedule work for caretakers and contractors.
+* F3- Track open requests whether a problem is still a problem or whether it is in the process of being fixed.
+* F4- Closing of said requests once they are fixed and no longer a problem.
+* F5- The generating and viewing of reports for management to view and review.
+
+
+This application does not allow for allocation of rooms, collection of rent or contractor invoicing as such things are out of scope.
+For the full in/out scope of the system please view §4.
 
 ### 1.3 Definitions, acronyms, and abbreviations
-[Team-authored glossary]
+| Term | Meaning |
+|---|---|
+| SRS | Software Requirements Specification |
+| PDRE | Principle-Driven Requirements Engineering |
+| FR | Functional Requirement |
+| NFR | Non-Functional Requirement |
+| C | Constraint |
+| BG | Business Goal |
+| Submitted | An issue that has been submitted but not assigned to a caretaker yet. |
+| Scheduled | An issue scheduled for fixing on a certain date. |
+| In progress | An issue currently being fixed. |
+| Resolved | An issue that has been fixed; the resident has 7 days to reopen the issue if the fix wasn't satisfactory. |
+| Reopened | An issue that was assumed to be fixed but wasn't or the resident wasn't satisfied with the fix. |
+| Closed | An issue that was fully resolved and hasn't been reopened after 7 days. |
+| Head caretaker | Analyzes maintenance reports, prioritizes maintenance and then distributes work to either caretakers and/or external contractors. |
+| Contractors | Obtain work allocations and relay information regarding work undertaken or completed. |
+| Urgent | a safety risk or no water, heating, electricity or working door lock |
+| Normal | something stops a room or shared facility from being used properly |
+| Low | cosmetic or minor issues |
 
 ### 1.4 References
-[Add the assigned case description, official Week 7 SRS template, Week 8 PDRE lecture, and any stakeholder-approved sources.]
+* Case: "Requirements Engineering – Case Study: FixMyRoom – Maintenance Requests for Student Housing", INCS508, German International University, Winter 2026.
+* SRS template lecture: "Requirement Engineering – IEEE SRS Document", course CSEN406, GIU, 2023.
+* PDRE lecture: "Lecture 8 · Principle-Driven Requirements Engineering (PDRE)", INCS508, GIU, November 2026.
 
 ## 2. Stakeholders and context
 
@@ -93,10 +139,17 @@ These aspects are currently assumed as detailed in Section 4.3 (A1 to A8). They 
 ## 4. Scope and assumptions
 
 ### 4.1 In scope
-[Team-authored content]
+* F-1 Allow for residents to report problems in dorm rooms, kitchens, bathrooms, etc.
+* F-2 Allow the head caretaker to assign and schedule work for caretakers and contractors.
+* F-3 Track open requests whether a problem is still a problem or whether it is in the process of being fixed.
+* F-4 Closing of said requests once they are fixed and no longer a problem.
+* F-5 The generating and viewing of reports for management to view and review.
 
 ### 4.2 Out of scope
-[Team-authored content]
+* OS-1 The management of rent be it payment or otherwise
+* OS-2 The allocation of rooms to residents
+* OS-3 The purchasing of spare parts for maintenance
+* OS-4 Invoicing and billing of contractors
 
 ### 4.3 Assumptions and dependencies
 | ID | Assumption | Source | Validated? |
@@ -113,7 +166,11 @@ These aspects are currently assumed as detailed in Section 4.3 (A1 to A8). They 
 ### 4.4 Open questions
 | ID | Question / missing information | Stakeholder to consult | Status / decision |
 |---|---|---|---|
-| OQ-01 | [Team to complete] | [Team to complete] | Open |
+| OQ-01 | Should room entry requests be handled by the system? (If a caretaker can enter a room without the resident's permission) | Mr. Kofi Mensah, Mr. Dariusz Nowak | Open |
+| OQ-02 | If no staff is available either on break or outside of working hours who handles urgent requests? | Mr. Dariusz Nowak | Open |
+| OQ-03 | Who pays for repairs? | Ms. Hanna Vogel | Open |
+| OQ-04 | How many requests are expected to come in per month? | Ms. Sabine Kraus | Open |
+
 
 ## 5. Features and requirements
 
