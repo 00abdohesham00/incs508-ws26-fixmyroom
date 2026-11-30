@@ -14,8 +14,6 @@
 | 4 | Emad Ahmed Zakaria Abo-Deif Abdelnaeim | 16002801 | emadzakaria |
 | 5 | Yousssef Bahaa Elsayed Mostafa Aboelmaaty | 16004367 | youssefbahaa72 |
 
-Please replace the pending usernames with each member's actual GitHub login. Each member must make their own contributions/commits using their own GitHub account as required by the course.
-
 ## Repository structure
 
 ```
