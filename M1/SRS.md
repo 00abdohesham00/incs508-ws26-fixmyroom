@@ -7,9 +7,9 @@
 | System | FixMyRoom |
 | Client / organization | CampusLiving Berlin |
 | Course / semester | Requirements Engineering — Winter 2026 |
-| Version | 1.0 draft for team review |
+| Version | 1.0 – Milestone 1 submission |
 | Date | 30 November 2026 |
-| Authors / reviewers | Authors: Youssef Ehab Ahmed Elhasheme; Abdelrahman Hesham Hussein Mohamed; Mohamed Amr Mohamed Ahmed Issa; Emad Ahmed Zakaria Abo-Deif Abdelnaeim; Yousssef Bahaa Elsayed Mostafa Aboelmaaty. Peer and stakeholder review: pending. |
+| Authors / reviewers | Authors: Youssef Ehab Ahmed Elhasheme; Abdelrahman Hesham Hussein Mohamed; Mohamed Amr Mohamed Ahmed Issa; Emad Ahmed Zakaria Abo-Deif Abdelnaeim; Yousssef Bahaa Elsayed Mostafa Aboelmaaty. The team members reviewed this document with each other. It has not yet been reviewed by any CampusLiving stakeholders. |
 
 ## 1. Introduction
 
@@ -206,32 +206,32 @@ These aspects are currently assumed as detailed in Section 4.3 (A1 to A8). They 
 
 ## 6. Requirement rationale and validation
 
-The priorities below reflect the case-study problems and the stated business goals. They are team-draft rationales, not stakeholder-approved decisions. Assumptions and open questions remain identified in §§4.3–4.4 and §9.
+The reasons below are based on the problems and business goals described in the case study, and no stakeholder has approved them yet. The assumptions and open questions they rely on are listed in §4.3, §4.4 and §9.
 
 ### 6.1 Feature rationale
 
 | Feature | Stakeholder need | Why it matters |
 |---|---|---|
-| F1 — Report a problem | Residents need one reliable way to submit room and shared-area maintenance issues; housing staff need complete, identifiable requests. | High: intake is the starting point for every maintenance workflow and directly addresses lost and duplicated reports (BG1). |
-| F2 — Assign and schedule work | The head caretaker needs to prioritize requests and allocate work to one caretaker or contractor with a planned date. | High: the current printed list lacks effective prioritization, delaying urgent work (BG2). |
-| F3 — Track request status | Residents need to know whether their request has been received and what has happened since. | High: status visibility directly addresses residents' uncertainty (BG3). |
-| F4 — Close requests | Caretakers need to record completion, while residents need a short opportunity to report an unsatisfactory repair. | Medium: it supports reliable closure and complements F1–F3 (BG1, BG3). |
+| F1 — Report a problem | Residents need one place to report problems in their room or in shared areas. Housing staff need every report to arrive complete and easy to identify. | High priority: every request starts here, and it stops reports from being lost or sent twice (BG1). |
+| F2 — Assign and schedule work | The head caretaker needs to decide which requests come first and give each one to a caretaker or contractor with a date. | High priority: caretakers currently work from a printed list with no priorities, so urgent problems wait too long (BG2). |
+| F3 — Track request status | Residents need to see whether their request was received and what has happened to it since. | High priority: residents currently have no idea whether anyone is working on their request (BG3). |
+| F4 — Close requests | Caretakers and contractors need to record that a job is done. Residents need a short chance to say the problem is not fixed. | Medium priority: it makes sure requests are only closed when the work is really finished, but it builds on F1–F3 (BG1, BG3). |
 | F5 — Management reports | Housing staff and management need reports that show how well maintenance requests are handled. | Medium priority: the reports support the project’s goals, but depend on information collected through F1–F4. |
 
 ### 6.2 Requirement rationale
 
 | Requirement | Need | Why it matters |
 |---|---|---|
-| R01 | Residents need to provide enough location and problem detail for staff to understand a request. | High: valid intake data is necessary to begin the maintenance workflow. |
-| R02 | Residents and staff need a stable reference for finding and discussing a request. | High: a unique reference reduces confusion and helps prevent reports from being lost. |
-| R03 | Residents need to know when the same shared-area problem is already reported. | Medium: this reduces duplicate reports, while still allowing a new report when needed. |
-| R04 | The head caretaker needs to set urgency; other roles should not change that decision. | High: prioritization is central to addressing urgent work (BG2); the categories depend on A1. |
-| R05 | The head caretaker needs to assign accountable work and a planned date. | High: an owner and schedule make follow-up possible and address the current allocation gap. |
-| R06 | Caretakers need to record work updates in basements and plant rooms with poor connectivity. | Medium: offline capture supports the stated work conditions; the 60-second synchronization target remains to be validated. |
-| R07 | Residents need the current status and a dated history of changes. | High: this directly addresses uncertainty about whether work is progressing (BG3). |
-| R08 | Residents need timely notification when a request changes status. | High: the five-minute target gives a measurable response to the current lack of updates. |
-| R09 | Residents need to understand statuses and notifications in a chosen supported language. | Medium: English and German support international residents; the language scope depends on A3. |
-| R10 | Caretakers and contractors need to document what they did before marking work resolved. | High: a completion note supports accountable closure and resident follow-up. |
+| R01 | Residents need to give enough detail about where the problem is and what it is for staff to act on it. | High priority: without a complete report, no one can start working on the problem (BG1). |
+| R02 | Residents and staff need a reference number to find a request and talk about it. | High priority: a unique number makes it much harder for a request to get lost or mixed up (BG1). |
+| R03 | Residents need to see if a problem in a shared area has already been reported. | Medium priority: it cuts down on duplicate reports, but residents can still report the problem if they need to (BG1). |
+| R04 | The head caretaker needs to be the only person who decides how urgent a request is. | High priority: getting urgent problems fixed faster depends on clear priorities (BG2). The urgency levels and who sets them are based on assumption A1. |
+| R05 | The head caretaker needs to give each job to one person or company and set a date for it. | High priority: when a job has a clear owner and date, it can be followed up and does not get forgotten (BG1, BG2). |
+| R06 | Caretakers need to record their work in basements and plant rooms where there is little or no signal. | Medium priority: it matches the conditions caretakers actually work in. It depends on assumption A5, and the 60-second upload time still needs to be checked. |
+| R07 | Residents need to see the current status of their request and when each change happened. | High priority: it answers the question residents keep asking, "is anyone working on this?" (BG3). |
+| R08 | Residents need to be told quickly when something changes on their request. | High priority: an email within five minutes means residents no longer wait days for an update (BG3). |
+| R09 | Residents need to read statuses and notifications in a language they understand. | Medium priority: many residents are international, so offering English and German helps them follow their requests (BG3). The language choice is based on assumption A3. |
+| R10 | Caretakers and contractors need to write down what they did before they close a job. | High priority: the note shows what was done and gives residents something to check before the request is closed (BG1, BG3). |
 | R11 | Residents need to report a repair that did not solve the problem. | Medium priority: residents can reopen a request within seven days. This time limit still needs confirmation. |
 | R12 | Residents and housing staff need personal details removed after the agreed retention period. | High priority: this helps protect personal information. The proposed 12-month period still needs confirmation. |
 | R13 | Management needs a monthly report showing how often requests are resolved within the target time for each urgency level. | High priority: the report helps management review maintenance performance. The targets still need confirmation. |
@@ -355,24 +355,24 @@ These constraints should be addressed to ensure that the FixMyRoom system can be
 
 ## 9. Unresolved decisions and risks
 
-The following items remain assumptions or questions; this SRS does not treat them as stakeholder decisions. Statuses should be updated only after the named stakeholder confirms a decision.
+None of the items below has been decided by a stakeholder yet; they are still assumptions or open questions. Each status should only change once the named stakeholder has confirmed it.
 
 ### 9.1 Open decisions
 
 | ID | Decision needed | Stakeholder(s) | Current status |
 |---|---|---|---|
-| A1 | Confirm urgency definitions and who sets urgency. | Mr. Dariusz Nowak | Unvalidated; see §4.3. |
-| A2 | Confirm response-time targets and the calendar-day basis. | Ms. Sabine Kraus | Unvalidated; see §4.3. |
-| A3 | Confirm English and German as the supported languages. | Mr. Kofi Mensah | Unvalidated; see §4.3. |
-| A4 | Confirm account creation and resident email/password login. | Ms. Hanna Vogel | Unvalidated; see §4.3. |
-| A5 | Confirm supported resident devices and caretaker connectivity needs. | Mr. Dariusz Nowak | Unvalidated; see §4.3. |
-| A6 | Confirm contractor account scope and how contractors receive and report work. | Mr. Dariusz Nowak | Unvalidated; see §4.3. |
-| A7 | Confirm the seven-day reopen period and automatic closure behavior. | Mr. Kofi Mensah | Unvalidated; see §4.3. |
-| A8 | Confirm the 12-month retention period for resident names and contact details. | Ms. Hanna Vogel | Unvalidated; see §4.3. |
-| OQ-01 | Decide whether room-entry requests and resident permission are handled in FixMyRoom. | Mr. Kofi Mensah; Mr. Dariusz Nowak | Open; see §4.4. |
-| OQ-02 | Decide who handles urgent requests when staff are unavailable or outside working hours. | Mr. Dariusz Nowak | Open; see §4.4. |
-| OQ-03 | Decide who pays for repairs. | Ms. Hanna Vogel | Open; see §4.4. |
-| OQ-04 | Estimate expected monthly request volume. | Ms. Sabine Kraus | Open; see §4.4. |
+| A1 | Check whether the three urgency levels make sense and whether the head caretaker should be the one who sets them. | Mr. Dariusz Nowak | Unvalidated; see §4.3. |
+| A2 | Agree on how long Urgent, Normal and Low requests may take, and whether the targets count calendar days. | Ms. Sabine Kraus | Unvalidated; see §4.3. |
+| A3 | Check whether English and German are enough for the residents. | Mr. Kofi Mensah | Unvalidated; see §4.3. |
+| A4 | Agree on how resident accounts are created and whether email and password is the right way to log in. | Ms. Hanna Vogel | Unvalidated; see §4.3. |
+| A5 | Find out which devices residents and caretakers will use and where there is no mobile signal. | Mr. Dariusz Nowak | Unvalidated; see §4.3. |
+| A6 | Decide what contractors can see in the system and how they get and report their jobs. | Mr. Dariusz Nowak | Unvalidated; see §4.3. |
+| A7 | Check whether seven days is a fair time for residents to reopen a request before it closes automatically. | Mr. Kofi Mensah | Unvalidated; see §4.3. |
+| A8 | Agree on how long resident names and contact details may be kept after a request is closed. | Ms. Hanna Vogel | Unvalidated; see §4.3. |
+| OQ-01 | Decide whether entering a resident's room, and getting their permission, is handled in FixMyRoom. | Mr. Kofi Mensah; Mr. Dariusz Nowak | Open; see §4.4. |
+| OQ-02 | Decide who deals with urgent requests outside working hours or when no staff are available. | Mr. Dariusz Nowak | Open; see §4.4. |
+| OQ-03 | Decide who pays for each kind of repair. | Ms. Hanna Vogel | Open; see §4.4. |
+| OQ-04 | Find out roughly how many requests come in each month. | Ms. Sabine Kraus | Open; see §4.4. |
 
 ### 9.2 Risks and follow-up
 
@@ -388,7 +388,7 @@ The following items remain assumptions or questions; this SRS does not treat the
 
 ## 10. Appendices
 
-No appendices are included in this draft. Any stakeholder interview notes or prioritization evidence should be added here if required for the final submission.
+There are no appendices for Milestone 1.
 
 ---
 
