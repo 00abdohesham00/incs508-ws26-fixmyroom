@@ -68,7 +68,20 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [online, state.outbox]);
 
-  function switchUser(id) { setUserId(id); storedSet('fixmyroom-user', id); setPage(PAGES[userById(id).role][0].key); setOpenId(null); setMobileNav(false); }
+  function switchUser(id) {
+    setUserId(id); storedSet('fixmyroom-user', id);
+    storedSet(userById(id).role === 'resident' ? 'fixmyroom-last-resident' : 'fixmyroom-last-staff', id);
+    setPage(PAGES[userById(id).role][0].key); setOpenId(null); setMobileNav(false);
+  }
+  // Quick Resident / Housing staff switch: goes back to the last user picked on that side
+  function switchSide(side) {
+    const key = side === 'resident' ? 'fixmyroom-last-resident' : 'fixmyroom-last-staff';
+    const fallback = side === 'resident' ? 'u-maya' : 'u-dariusz';
+    const id = storedGet(key, fallback);
+    const u = userById(id);
+    switchUser(u && (u.role === 'resident') === (side === 'resident') ? id : fallback);
+  }
+  const side = user.role === 'resident' ? 'resident' : 'staff';
   const update = (id, fn) => setState(s => ({ ...s, requests: s.requests.map(r => r.id === id ? fn(r) : r) }));
 
   // ----- actions -----
@@ -115,6 +128,10 @@ export default function App() {
       <nav>{pages.map(({ key, icon: Icon, label }) => <button key={key} className={`nav-item ${current.key === key ? 'active' : ''}`} onClick={() => { setPage(key); setMobileNav(false); }}><Icon size={18}/><span>{label(lang)}</span></button>)}</nav>
       <div className="sidebar-bottom">
         <div className="help-card"><strong>Signed in as (demo)</strong><p>Simulated login – switch user to see each role.</p>
+          <div className="side-switch" role="group" aria-label="View as">
+            <button className={side === 'resident' ? 'on' : ''} onClick={() => switchSide('resident')}>Resident</button>
+            <button className={side === 'staff' ? 'on' : ''} onClick={() => switchSide('staff')}>Housing staff</button>
+          </div>
           <select className="user-select" value={userId} onChange={e => switchUser(e.target.value)}>
             {Object.entries(ROLE_LABEL).map(([role, label]) => <optgroup key={role} label={label}>{USERS.filter(u => u.role === role).map(u => <option key={u.id} value={u.id}>{u.name}{u.kind ? ` (${u.kind})` : ''}</option>)}</optgroup>)}
           </select>

@@ -66,6 +66,9 @@ body.hide-req-tags .req-tags{display:none}
 .lang-switch{display:inline-flex;align-items:center;gap:3px;background:#f3f5f3;border-radius:8px;padding:3px 3px 3px 8px;color:#6d7973}
 .lang-switch button{border:0;background:transparent;border-radius:6px;padding:5px 9px;font-size:11px;font-weight:600;color:#6d7973}
 .lang-switch button.on{background:#fff;color:#176b52;box-shadow:0 1px 3px #0000001a}
+.side-switch{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:9px;background:#e9eeea;border-radius:8px;padding:3px}
+.side-switch button{border:0;background:transparent;border-radius:6px;padding:6px 4px;font-size:11px;font-weight:600;color:#6d7973}
+.side-switch button.on{background:#fff;color:#176b52;box-shadow:0 1px 3px #0000001a}
 .user-select{width:100%;margin-top:9px;padding:7px;border:1px solid #dfe5e1;border-radius:7px;background:#fff;font-size:12px}
 .text-btn.reset{margin-top:9px;color:#8a948f}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#1f2d27;color:#fff;padding:10px 16px;border-radius:9px;font-size:12px;z-index:80;box-shadow:0 8px 30px #0003}
