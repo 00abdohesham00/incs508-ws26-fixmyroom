@@ -28,10 +28,67 @@
 ## 2. Stakeholders and context
 
 [Team-authored stakeholder list: role, goals/needs, influence, and relevant interactions.]
+There are eight principal stakeholders within the FixMyRoom system. People engage with the system in various ways; either reporting and/or managing maintenance issues and/or simply using it to access information and reports.
+
+| Stakeholder | Role | Requirements | Influence | Engagement |
+|---|---|---|---|---|
+| Ms. Sabine Kraus | Housing operations head, client for the project and budget holder. | Requires information on the maintenance process and its management. | High | Analyzes management reports and monitors system performance. |
+| Mr. Dariusz Nowak | Head caretaker. | Should manage, assess priority for and allocate maintenance work. | High | Analyzes maintenance reports, prioritises maintenance and then distributes work to either caretakers and/or external contractors. |
+| Caretakers | Undertake maintenance within the housing accommodation. | Must be aware of what work has been allocated to them, where it is required and its priority. | Medium | Accept maintenance work and execute it. Update status of maintenance reports accordingly. |
+| Ms. Hanna Vogel | Based within the housing office and manages both tenancies and expenditure. | Requires appropriate information on residents and maintenance. | Medium | Utilizes information within the system to aid housing office functioning. |
+| Mr. Kofi Mensah | Resident's council chair. | Should represent residents and ensure their issues are addressed. | Medium | Advocates for residents and conveys their views and worries relating to maintenance provision. |
+| External contractors | For example plumbers, electricians and further external trades personnel. | Require knowledge of the work which has been allocated to them and what should be undertaken. | Medium | Obtain work allocations and relay information regarding work undertaken or completed. Further clarification is still required in relation to this process. |
+| CampusLiving management board | Produces and approves budgets. | Requires data on maintenance performance and budgetary figures. | High | Analyzes management reports and determines the budget. |
+| Residents | Accommodation residents who raise reports of issues within their private and communal areas. | Require a simple method of reporting issues and to monitor the status of these reports. | Medium | Report maintenance issues and monitor their status until they are successfully addressed. |
 
 ## 3. Business goals and problem context
 
 [Team-authored summary of the current problem, desired outcomes, and business goals. Keep case facts separate from assumptions and unresolved questions.]
+## 3. Business Goals and Background
+
+Presently, students at CampusLiving Berlin can email or submit hard copy forms to either the housing office or caretakers’ office in order to report a maintenance issue. There are several issues with the existing procedure for managing maintenance.
+
+Issues include:
+
+1. Requests can become misplaced, may be duplicated and can also take many days to be dealt with.
+2. Students are often unaware of whether, and when, their request is being dealt with.
+3. Caretakers are provided with a daily hard copy prority list but lack an effective means of identifying which priorities need to be addressed.
+4. It is also not simple for management to analyse how quickly maintenance is dealt with.
+
+To overcome these issues, CampusLiving would like to implement FixMyRoom so that students can more easily and effectively report, allocate and monitor requests.
+
+### 3.2 Business Goals
+
+There are four key busines goals for this project:
+
+| Goal ID | Business Goal | Supporting Features |
+|---|---|---|
+| BG1 | No requests are misplaced. | F1, F4 |
+| BG2 | Urgent requests are dealt with quicker than at present. | F2, F5 |
+| BG3 | Students are continually aware of the status of their request. | F3, F4 |
+| BG4 | Management can analyse how quickly requests are dealt with. | F5 |
+
+### 3.3 Relationship Between Features and Business Goals
+
+All features relate to one or more business goals:
+
+**F1 – Report a problem:** Enables students to report maintenance issues via a single method. Students can therefore more effectivly avoid misplacing requests (BG1).
+
+**F2 – Allocate and plan work:** Facilitates the head caretaker to prioritise and allocate requests to the correct caretaker or external contractor. By doing this, urgent issues can be dealt with more effectively (BG2).
+
+**F3 – Monitor request status:** Enables students to analyse the progress of their requests. Students can therefore recognise whather their request is being addressed (BG3).
+
+**F4 – Finalise a request:** Offers a mechanism to finalise requests. In addition, students can re-open requests where issues have not yet been resolved. This relates to both BG1 and BG3.
+
+**F5 – Management reports:** Offers data to enable management to analyse maintenance provision and speed of request resolution. This relates to BG4 and also enables management to analyse whether urgent issues are being resolved more effectively (BG2).
+
+### 3.4 Case Facts and Assumptions
+
+The present reporting procedure, along with the aforementioned issues and business goals, are all directly sourced from the FixMyRoom case study.
+
+Whilst the above background information ha established, there are stillsome areas relating to the functionality of the system that need to be further determined. For example, the criteria by which requests will be prioritised, the required timescale for dealing with different types of request, the languages that will be supported, the type of equipment that can be used to access the system, student authentication and the method by which external contractors will both undertake and report back on work.
+
+These aspects are currently assumed as detailed in Section 4.3 (A1 to A8). They should continue to be treated as assumptions until this information can be verified with the appropriate stakeholders.
 
 ## 4. Scope and assumptions
 
@@ -114,6 +171,82 @@
 ## 8. Constraints
 
 [Team-authored constraints supported by the case description or validated stakeholder decisions. Classify each applicable requirement as C in the requirement catalogue.]
+8. Constraints
+
+
+
+There are a number of constraints that need to be addressed when developing and using the FixMyRoom system. These include:
+
+
+
+8.1 Constraints
+
+
+
+Basements and plant rooms
+
+
+
+Caretakers can carry out duties in basements and plant rooms. These locations may not always have good access to a network. Consequently, the FixMyRoom system should enable caretakers to log updates whilst without network access. The updates can then be synchronised with the system having re-established access to a network.
+
+
+
+Related requirement/s: R06
+
+
+
+Type of requirement: NFR
+
+
+
+Personal data
+
+
+
+The FixMyRoom system will hold people’s personal data. This data must be appropriately secured and not unnecessarily included within management reporting information. Further, the system needs to comply with data storage policies.
+
+
+
+Related requirement/s:
+
+
+
+R12 (C) - Residents’ names and contact information is anonymised 12 months following closure of a request.
+
+
+
+R15 (C) - Residents’ names, contact information and room number are not included in management reporting.
+
+
+
+Budget
+
+
+
+As the project is subject to a restricted budget, which must be endorsed by the CampusLiving management board, the development of FixMyRoom must consider the funds available. Features should then be listed and ordered in relation to their significance and relevance to stakeholders.
+
+
+
+Related stakeholder: CampusLiving management board.
+
+
+
+Consideration: Features and development expenditure should be reviewed so as to fit within the established budget.
+
+
+
+8.2 Summary of constraint and requirements
+
+
+| Constraint | Related requirement | Type |
+|---|---|---|
+| Work in basements/ plant rooms | R06 | NFR |
+| Secure handling of residents’ personal data | R12 | C |
+| Residents’ personal data not included in management reporting | R15 | C |
+| Restricted project budget | No relevant requirement at present | Project constraint |
+
+
+These constraints should be addressed to ensure that the FixMyRoom system can be used in locations where caretakers operate, that it securely handles residents’ personal data and that the project is delivered within budgetary limits.
 
 ## 9. Unresolved decisions and risks
 
