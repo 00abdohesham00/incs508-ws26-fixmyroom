@@ -55,35 +55,33 @@
 
 > Complete exactly five features (F1–F5) and exactly fifteen requirements (R01–R15). Every requirement must have exactly one feature assignment and exactly one classification: FR, NFR, or C. Write and review all requirement statements as a team using Week 8 PDRE.
 
-### 5.1 Feature catalogue
-
 | Feature ID | Feature name | User/stakeholder value | Priority and rationale | Case-study source |
 |---|---|---|---|---|
-| F1 | [Team-authored] | [Team-authored] | [Team-authored] | [Case reference] |
-| F2 | [Team-authored] | [Team-authored] | [Team-authored] | [Case reference] |
-| F3 | [Team-authored] | [Team-authored] | [Team-authored] | [Case reference] |
-| F4 | [Team-authored] | [Team-authored] | [Team-authored] | [Case reference] |
-| F5 | [Team-authored] | [Team-authored] | [Team-authored] | [Case reference] |
+| F1 | Report a problem | Residents can report a problem in their room or a shared area from one place in the app, instead of sending an email or filling in a paper form. That way requests stop getting lost or reported twice. | High: nothing else in the system works without requests coming in, and this is where the "lost requests" problem starts. | Scope Hints (Reporting a problem) + Problem bullet 1 + BG1 |
+| F2 | Assign and schedule work | The head caretaker sets how urgent each request is and hands it to a caretaker or contractor with a date, so the most urgent problems get handled first. | High: right now caretakers just get a printed list every morning with no priorities, which slows down urgent repairs. | Scope Hints (Assigning and scheduling work) + Problem bullet 3 + BG2 |
+| F3 | Track request status | Residents can check what's happening with their request whenever they want, without having to chase the housing office. | High: residents currently have no idea whether anyone is working on their request, and BG3 says they should always know. | Scope Hints (Tracking request status) + Problem bullet 2 + BG3 |
+| F4 | Close requests | A request is only finished once the work is written up as done and the resident has had a chance to say it isn't fixed. | Medium: important so requests don't vanish half-done, but it builds on F1–F3 being in place first. | Scope Hints (Closing requests) + BG1 + BG3 |
+| F5 | Management reports | Ms. Kraus and the management board can see how quickly requests are actually being dealt with. | Medium: needed for BG4, but it depends on F1–F4 collecting data first, and residents don't use it day to day. | Scope Hints (Reports for management) + Problem bullet 4 + BG4 |
 
 ### 5.2 Requirement catalogue
 
 | Requirement ID | Student-authored requirement statement | Type (FR/NFR/C) | Assigned feature (F1–F5) | Priority | Case-study trace | Prototype trace |
 |---|---|---|---|---|---|---|
-| R01 | [Team to write] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| R02 | [Team to write] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| R03 | [Team to write] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| R04 | [Team to write] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| R05 | [Team to write] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| R06 | [Team to write] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| R07 | [Team to write] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| R08 | [Team to write] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| R09 | [Team to write] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| R10 | [Team to write] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| R11 | [Team to write] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| R12 | [Team to write] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| R13 | [Team to write] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| R14 | [Team to write] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| R15 | [Team to write] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| R01 | The system shall let a logged-in resident submit a maintenance request with a location, a category picked from a fixed list, and a description of up to 1,000 characters. | FR | F1 | High | Problem bullet 1; BG1; Scope: Reporting a problem | TBD |
+| R02 | The system shall give every submitted request a unique reference number and show it on the confirmation screen. | FR | F1 | High | Problem bullet 1 (requests get lost); BG1 | TBD |
+| R03 | The system shall show the resident any open requests for the same shared area and category before they submit a new one for that area. | FR | F1 | Medium | Problem bullet 1 (reported several times); First Question 4; BG1 | TBD |
+| R04 | The system shall allow only the head caretaker to set a request's urgency to Urgent, Normal or Low. | FR | F2 | High | BG2; First Question 1; Left Open: how urgency is decided | TBD |
+| R05 | The system shall let the head caretaker assign each request to exactly one caretaker or one external contractor, along with a scheduled date. | FR | F2 | High | Problem bullet 3; BG2; Scope: external contractors | TBD |
+| R06 | The system shall save status updates a caretaker makes without a network connection and upload them within 60 seconds once the connection is back. | NFR | F2 | Medium | Known Constraint: caretakers work in basements and plant rooms | TBD |
+| R07 | The system shall show residents the current status of each of their requests, plus the date and time of every earlier status change. | FR | F3 | High | Problem bullet 2; BG3 | TBD |
+| R08 | The system shall email the resident within 5 minutes whenever the status of their request changes. | NFR | F3 | High | Problem bullet 2 (remain unanswered for days); BG3 | TBD |
+| R09 | The system shall show request statuses and notifications in English or German, depending on the language the resident has chosen. | NFR | F3 | Medium | Context: many international residents; Left Open: supported languages; BG3 | TBD |
+| R10 | The system shall require the assigned caretaker or contractor to write a completion note before they can mark a request as Resolved. | FR | F4 | High | Scope: Closing requests; BG1 | TBD |
+| R11 | The system shall let the resident reopen a Resolved request within 7 days of it being marked Resolved. | FR | F4 | Medium | BG1; BG3 | TBD |
+| R12 | The system shall anonymise the resident's name and contact details on a request 12 months after the request is Closed. | C | F4 | High | Known Constraint: the system stores personal data about residents | TBD |
+| R13 | The system shall produce a monthly report showing, for each urgency level, the percentage of requests resolved within the response-time target in A2. | FR | F5 | High | Problem bullet 4; BG4; BG2; First Question 6 | TBD |
+| R14 | The system shall generate the monthly management report within 10 seconds when it covers up to 12 months of request data. | NFR | F5 | Low | BG4; Stakeholder: Ms. Kraus / management board | TBD |
+| R15 | The system shall leave resident names, contact details and room numbers out of all management reports. | C | F5 | High | Known Constraint: personal data; Stakeholder: management board | TBD |
 
 ## 6. Requirement rationale and validation
 
