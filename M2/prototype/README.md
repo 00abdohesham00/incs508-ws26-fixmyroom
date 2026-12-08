@@ -20,7 +20,7 @@ npm run preview
 
 ## Current baseline
 
-The starting copy carries forward the M1 demonstration of resident reporting, caretaker assignment and scheduling, request status tracking, request closure, management reports, and the M1 R01–R15 traceability screen.
+The working copy carries forward the M1 demonstration of resident reporting, caretaker assignment and scheduling, request status tracking, request closure, management reports, and the M1 R01–R15 traceability screen. It also contains a proposed F6 prototype: Room Access & Appointment Coordination. This concept is based on M1 open question OQ-01 (room-entry permission).
 
 **Milestone 2 alignment is not complete yet.** The M2 prototype must be reconciled against the team's independently authored M2 SRS before submission. In particular:
 - Implement F6 and every [new] requirement.
