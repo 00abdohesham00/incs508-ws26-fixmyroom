@@ -13,7 +13,7 @@ const PAGES = {
   resident: [{ key: 'mine', icon: Inbox, label: l => t(l, 'myRequests') }, { key: 'report', icon: FilePlus2, label: l => t(l, 'report') }, { key: 'access', icon: CalendarClock, label: () => 'Room access' }],
   head: [{ key: 'queue', icon: ClipboardList, label: () => 'Request queue' }, { key: 'access', icon: CalendarClock, label: () => 'Room access' }],
   worker: [{ key: 'jobs', icon: Wrench, label: () => 'My jobs' }, { key: 'access', icon: CalendarClock, label: () => 'Room visits' }],
-  management: [{ key: 'reports', icon: BarChart3, label: () => 'Reports' }]
+  management: [{ key: 'reports', icon: BarChart3, label: () => 'Reports' }, { key: 'access', icon: CalendarClock, label: () => 'Room visits' }]
 };
 const TRACE_PAGE = { key: 'trace', icon: Tag, label: () => 'Traceability' };
 
