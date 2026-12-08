@@ -94,3 +94,20 @@ body.hide-req-tags .req-tags{display:none}
 @media (max-width:760px){.lang-switch svg{display:none}.date-label{display:none}.top-actions{margin-left:auto}}
 .page-heading h1 .req-tags{font-size:9px;letter-spacing:0;vertical-align:middle}
 .page-heading h1 .req-tags .req-tag,.confirm-panel h1 .req-tag{font:700 9px/1.4 Menlo,Consolas,monospace;color:#4a55a2;letter-spacing:.3px}
+
+/* Proposed F6 room access prototype */
+.proposed-feature{background:#f7faf8;border:1px solid #dfe9e2;border-radius:10px;padding:14px 16px;margin:0 0 16px}
+.proposed-feature strong{font-size:12px;color:#315b45}
+.proposed-feature p{font-size:11px;color:#66756c;line-height:1.5;margin:6px 0}
+.proposed-feature small{font-size:10px;color:#849087}
+.access-form{margin-bottom:16px}
+.access-list{margin-bottom:16px}
+.access-card{display:flex;gap:12px;border:1px solid #edf0ed;border-radius:10px;padding:14px;background:#fff}
+.access-icon{width:36px;height:36px;flex:none;display:grid;place-items:center;background:#edf4ef;color:#347456;border-radius:9px}
+.access-main{flex:1;min-width:0}
+.access-time{display:flex;align-items:center;gap:6px;color:#68766e;font-size:11px;margin-top:9px}
+.access-response{border-top:1px solid #eef1ee;margin-top:12px;padding-top:12px}
+.access-response .field{max-width:520px;margin-bottom:8px}
+.access-response .modal-actions{gap:7px}
+.access-response .primary-btn,.access-response .secondary-btn{display:inline-flex;align-items:center;gap:5px}
+@media(max-width:700px){.access-card{padding:11px}.access-response .modal-actions{justify-content:flex-start}}
