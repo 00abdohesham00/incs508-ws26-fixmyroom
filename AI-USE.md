@@ -22,3 +22,5 @@ The supplied work-split document prohibits AI from writing the SRS. On 2026-11-3
 - [x] Add any AI tools, dates, users, prompts/purposes, outputs, and human modifications not already listed.
 - [x] Confirm that the SRS was written by the students.
 - [ ] Confirm that every team member's GitHub commits are made from their own account.
+
+| 2026-12-08 | ChatGPT (OpenAI) | Abdelrahman Hesham Hussein Mohamed (16001420) | Milestone 2 prototype preparation: reviewed the Milestone 2 instructions and existing Itr1 repository, created the M2/prototype working copy from the Itr1 prototype, and added M2 prototype run/alignment documentation. No SRS content, F6 definition, requirement wording, or change tags were generated or edited. | The copy was checked against the Itr1 source files on GitHub. The team must run `npm install` and `npm run build`, then update and test the prototype against its own student-authored M2 SRS. |
