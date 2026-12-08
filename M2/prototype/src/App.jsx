@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { BarChart3, CalendarDays, ClipboardList, FilePlus2, Inbox, Languages, Menu, RotateCcw, Tag, Wrench, X } from 'lucide-react';
+import { BarChart3, CalendarDays, CalendarClock, ClipboardList, FilePlus2, Inbox, Languages, Menu, RotateCcw, Tag, Wrench, X } from 'lucide-react';
 import { ROLE_LABEL, USERS, applyStatus, loadState, resetState, runSystemJobs, saveState, userById } from './data.js';
 import { LANGS, t } from './i18n.js';
 import { MyRequests, ReportForm, ResidentDetail } from './views/Resident.jsx';
@@ -7,11 +7,12 @@ import { HeadDetail, RequestQueue } from './views/HeadCaretaker.jsx';
 import { MyJobs, NetworkBanner, WorkerDetail } from './views/Worker.jsx';
 import { Reports } from './views/Management.jsx';
 import Traceability from './views/Traceability.jsx';
+import RoomAccess from './views/RoomAccess.jsx';
 
 const PAGES = {
-  resident: [{ key: 'mine', icon: Inbox, label: l => t(l, 'myRequests') }, { key: 'report', icon: FilePlus2, label: l => t(l, 'report') }],
-  head: [{ key: 'queue', icon: ClipboardList, label: () => 'Request queue' }],
-  worker: [{ key: 'jobs', icon: Wrench, label: () => 'My jobs' }],
+  resident: [{ key: 'mine', icon: Inbox, label: l => t(l, 'myRequests') }, { key: 'report', icon: FilePlus2, label: l => t(l, 'report') }, { key: 'access', icon: CalendarClock, label: () => 'Room access' }],
+  head: [{ key: 'queue', icon: ClipboardList, label: () => 'Request queue' }, { key: 'access', icon: CalendarClock, label: () => 'Room access' }],
+  worker: [{ key: 'jobs', icon: Wrench, label: () => 'My jobs' }, { key: 'access', icon: CalendarClock, label: () => 'Room visits' }],
   management: [{ key: 'reports', icon: BarChart3, label: () => 'Reports' }]
 };
 const TRACE_PAGE = { key: 'trace', icon: Tag, label: () => 'Traceability' };
@@ -154,6 +155,7 @@ export default function App() {
         {current.key === 'jobs' && <MyJobs user={user} requests={state.requests} outbox={state.outbox} onOpen={setOpenId}
           banner={<NetworkBanner online={online} simOffline={simOffline} setSimOffline={setSimOffline} outbox={state.outbox} lastSync={lastSync}/>}/>}
         {current.key === 'reports' && <Reports requests={state.requests} onRetention={runRetention}/>}
+        {current.key === 'access' && <RoomAccess user={user} onToast={setToast}/>}
         {current.key === 'trace' && <Traceability/>}
       </div>
       <footer>FixMyRoom prototype <span>•</span> Illustrative data, simulated login and e-mail – not a live maintenance service</footer>
