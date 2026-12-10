@@ -118,11 +118,11 @@ All features relate to one or more business goals:
 
 **F1 – Report a problem:** Enables students to report maintenance issues via a single method. Students can therefore more effectivly avoid misplacing requests (BG1).
 
-**F2 – Allocate and plan work:** Facilitates the head caretaker to prioritise and allocate requests to the correct caretaker or external contractor. By doing this, urgent issues can be dealt with more effectively (BG2).
+**F2 – Assign and schedule work:** Facilitates the head caretaker to prioritise and allocate requests to the correct caretaker or external contractor. By doing this, urgent issues can be dealt with more effectively (BG2).
 
-**F3 – Monitor request status:** Enables students to analyse the progress of their requests. Students can therefore recognise whather their request is being addressed (BG3).
+**F3 – Track request status:** Enables students to analyse the progress of their requests. Students can therefore recognise whather their request is being addressed (BG3).
 
-**F4 – Finalise a request:** Offers a mechanism to finalise requests. In addition, students can re-open requests where issues have not yet been resolved. This relates to both BG1 and BG3.
+**F4 – Close requests:** Offers a mechanism to finalise requests. In addition, students can re-open requests where issues have not yet been resolved. This relates to both BG1 and BG3.
 
 **F5 – Management reports:** Offers data to enable management to analyse maintenance provision and speed of request resolution. This relates to BG4 and also enables management to analyse whether urgent issues are being resolved more effectively (BG2).
 
@@ -172,8 +172,6 @@ These aspects are currently assumed as detailed in Section 4.3 (A1 to A8). They 
 
 ## 5. Features and requirements
 
-> Complete exactly five features (F1–F5) and exactly fifteen requirements (R01–R15). Every requirement must have exactly one feature assignment and exactly one classification: FR, NFR, or C. Write and review all requirement statements as a team using Week 8 PDRE.
-
 ### 5.1 Feature catalogue
 
 | Feature ID | Feature name | User/stakeholder value | Priority and rationale | Case-study source |
@@ -186,23 +184,80 @@ These aspects are currently assumed as detailed in Section 4.3 (A1 to A8). They 
 
 ### 5.2 Requirement catalogue
 
-| Requirement ID | Student-authored requirement statement | Type (FR/NFR/C) | Assigned feature (F1–F5) | Priority | Case-study trace | Prototype trace |
-|---|---|---|---|---|---|---|
-| R01 | The system shall let a logged-in resident submit a maintenance request with a location, a category picked from a fixed list, and a description of up to 1,000 characters. | FR | F1 | High | Problem bullet 1; BG1; Scope: Reporting a problem | Resident → Report a problem → request form (location choice, category list, description with 1,000-character counter) |
-| R02 | The system shall give every submitted request a unique reference number and show it on the confirmation screen. | FR | F1 | High | Problem bullet 1 (requests get lost); BG1 | Resident → Report a problem → confirmation screen showing the new FMR reference number |
-| R03 | The system shall show the resident any open requests for the same shared area and category before they submit a new one for that area. | FR | F1 | Medium | Problem bullet 1 (reported several times); First Question 4; BG1 | Resident → Report a problem (shared area selected) → "Already reported for this area" panel |
-| R04 | The system shall allow only the head caretaker to set a request's urgency to Urgent, Normal or Low. | FR | F2 | High | BG2; First Question 1; Left Open: how urgency is decided | Head caretaker → Request queue → request detail → Urgent / Normal / Low buttons |
-| R05 | The system shall let the head caretaker assign each request to exactly one caretaker or one external contractor, along with a scheduled date. | FR | F2 | High | Problem bullet 3; BG2; Scope: external contractors | Head caretaker → Request queue → request detail → assignee drop-down + date + "Assign & schedule" button |
-| R06 | The system shall save status updates a caretaker makes without a network connection and upload them within 60 seconds once the connection is back. | NFR | F2 | Medium | Known Constraint: caretakers work in basements and plant rooms | Caretaker → My jobs → simulated network switch + "saved on this device" / upload banner |
-| R07 | The system shall show residents the current status of each of their requests, plus the date and time of every earlier status change. | FR | F3 | High | Problem bullet 2; BG3 | Resident → My requests → request detail → status history timeline |
-| R08 | The system shall email the resident within 5 minutes whenever the status of their request changes. | NFR | F3 | High | Problem bullet 2 (remain unanswered for days); BG3 | Resident → My requests → request detail → "E-mails sent to you" list (simulated) |
-| R09 | The system shall show request statuses and notifications in English or German, depending on the language the resident has chosen. | NFR | F3 | Medium | Context: many international residents; Left Open: supported languages; BG3 | Resident → top bar → English / Deutsch language switch |
-| R10 | The system shall require the assigned caretaker or contractor to write a completion note before they can mark a request as Resolved. | FR | F4 | High | Scope: Closing requests; BG1 | Caretaker or contractor → My jobs → job detail → completion note box + "Mark resolved" button |
-| R11 | The system shall let the resident reopen a Resolved request within 7 days of it being marked Resolved. | FR | F4 | Medium | BG1; BG3 | Resident → My requests → resolved request → reopen box with deadline |
-| R12 | The system shall anonymise the resident's name and contact details on a request 12 months after the request is Closed. | C | F4 | High | Known Constraint: the system stores personal data about residents | Management → Reports → Data retention table |
-| R13 | The system shall produce a monthly report showing, for each urgency level, the percentage of requests resolved within the response-time target in A2. | FR | F5 | High | Problem bullet 4; BG4; BG2; First Question 6 | Management → Reports → monthly report table (% within target per urgency) |
-| R14 | The system shall generate the monthly management report within 10 seconds when it covers up to 12 months of request data. | NFR | F5 | Low | BG4; Stakeholder: Ms. Kraus / management board | Management → Reports → "Generated in … ms" bar + stress test button |
-| R15 | The system shall leave resident names, contact details and room numbers out of all management reports. | C | F5 | High | Known Constraint: personal data; Stakeholder: management board | Management → Reports → report tables + "Export CSV" button |
+R01 (FR, F1): The system shall let a logged-in resident submit a maintenance request with a location, a category picked from a fixed list, and a description of up to 1,000 characters.
+- Priority: High
+- Case-study trace: Problem bullet 1; BG1; Scope: Reporting a problem
+- Prototype trace: Resident → Report a problem → request form (location choice, category list, description with 1,000-character counter)
+
+R02 (FR, F1): The system shall give every submitted request a unique reference number and show it on the confirmation screen.
+- Priority: High
+- Case-study trace: Problem bullet 1 (requests get lost); BG1
+- Prototype trace: Resident → Report a problem → confirmation screen showing the new FMR reference number
+
+R03 (FR, F1): The system shall show the resident any open requests for the same shared area and category before they submit a new one for that area.
+- Priority: Medium
+- Case-study trace: Problem bullet 1 (reported several times); First Question 4; BG1
+- Prototype trace: Resident → Report a problem (shared area selected) → "Already reported for this area" panel
+
+R04 (FR, F2): The system shall allow only the head caretaker to set a request's urgency to Urgent, Normal or Low.
+- Priority: High
+- Case-study trace: BG2; First Question 1; Left Open: how urgency is decided
+- Prototype trace: Head caretaker → Request queue → request detail → Urgent / Normal / Low buttons
+
+R05 (FR, F2): The system shall let the head caretaker assign each request to exactly one caretaker or one external contractor, along with a scheduled date.
+- Priority: High
+- Case-study trace: Problem bullet 3; BG2; Scope: external contractors
+- Prototype trace: Head caretaker → Request queue → request detail → assignee drop-down + date + "Assign & schedule" button
+
+R06 (NFR, F2): The system shall save status updates a caretaker makes without a network connection and upload them within 60 seconds once the connection is back.
+- Priority: Medium
+- Case-study trace: Known Constraint: caretakers work in basements and plant rooms
+- Prototype trace: Caretaker → My jobs → simulated network switch + "saved on this device" / upload banner
+
+R07 (FR, F3): The system shall show residents the current status of each of their requests, plus the date and time of every earlier status change.
+- Priority: High
+- Case-study trace: Problem bullet 2; BG3
+- Prototype trace: Resident → My requests → request detail → status history timeline
+
+R08 (NFR, F3): The system shall email the resident within 5 minutes whenever the status of their request changes.
+- Priority: High
+- Case-study trace: Problem bullet 2 (remain unanswered for days); BG3
+- Prototype trace: Resident → My requests → request detail → "E-mails sent to you" list (simulated)
+
+R09 (NFR, F3): The system shall show request statuses and notifications in English or German, depending on the language the resident has chosen.
+- Priority: Medium
+- Case-study trace: Context: many international residents; Left Open: supported languages; BG3
+- Prototype trace: Resident → top bar → English / Deutsch language switch
+
+R10 (FR, F4): The system shall require the assigned caretaker or contractor to write a completion note before they can mark a request as Resolved.
+- Priority: High
+- Case-study trace: Scope: Closing requests; BG1
+- Prototype trace: Caretaker or contractor → My jobs → job detail → completion note box + "Mark resolved" button
+
+R11 (FR, F4): The system shall let the resident reopen a Resolved request within 7 days of it being marked Resolved.
+- Priority: Medium
+- Case-study trace: BG1; BG3
+- Prototype trace: Resident → My requests → resolved request → reopen box with deadline
+
+R12 (C, F4): The system shall anonymise the resident's name and contact details on a request 12 months after the request is Closed.
+- Priority: High
+- Case-study trace: Known Constraint: the system stores personal data about residents
+- Prototype trace: Management → Reports → Data retention table
+
+R13 (FR, F5): The system shall produce a monthly report showing, for each urgency level, the percentage of requests resolved within the response-time target in A2.
+- Priority: High
+- Case-study trace: Problem bullet 4; BG4; BG2; First Question 6
+- Prototype trace: Management → Reports → monthly report table (% within target per urgency)
+
+R14 (NFR, F5): The system shall generate the monthly management report within 10 seconds when it covers up to 12 months of request data.
+- Priority: Low
+- Case-study trace: BG4; Stakeholder: Ms. Kraus / management board
+- Prototype trace: Management → Reports → "Generated in … ms" bar + stress test button
+
+R15 (C, F5): The system shall leave resident names, contact details and room numbers out of all management reports.
+- Priority: High
+- Case-study trace: Known Constraint: personal data; Stakeholder: management board
+- Prototype trace: Management → Reports → report tables + "Export CSV" button
 
 ## 6. Requirement rationale and validation
 
@@ -404,3 +459,4 @@ There are no appendices for Milestone 1.
 - [x] Week 8 PDRE principles have been applied and reviewed.
 - [x] Assumptions and open questions are visibly distinguished from confirmed facts.
 - [x] The team has reviewed and understands all SRS content; instructor-approved AI assistance is accurately recorded in `AI-USE.md`.
+
