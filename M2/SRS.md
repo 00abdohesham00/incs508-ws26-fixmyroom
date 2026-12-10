@@ -7,8 +7,8 @@
 | System | FixMyRoom |
 | Client / organization | CampusLiving Berlin |
 | Course / semester | Requirements Engineering — Winter 2026 |
-| Version | 1.0 – Milestone 1 submission |
-| Date | 30 November 2026 |
+| Version | 2.0 – Milestone 2 submission |
+| Date | 11 December 2026 |
 | Authors / reviewers | Authors: Youssef Ehab Ahmed Elhasheme; Abdelrahman Hesham Hussein Mohamed; Mohamed Amr Mohamed Ahmed Issa; Emad Ahmed Zakaria Abo-Deif Abdelnaeim; Yousssef Bahaa Elsayed Mostafa Aboelmaaty. The team members reviewed this document with each other. It has not yet been reviewed by any CampusLiving stakeholders. |
 
 ## 1. Introduction
