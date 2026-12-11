@@ -181,6 +181,7 @@ These aspects are currently assumed as detailed in Section 4.3 (A1 to A8). They 
 | F3 | Track request status | Residents can check what's happening with their request whenever they want, without having to chase the housing office. | High: residents currently have no idea whether anyone is working on their request, and BG3 says they should always know. | Scope Hints (Tracking request status) + Problem bullet 2 + BG3 |
 | F4 | Close requests | A request is only finished once the work is written up as done and the resident has had a chance to say it isn't fixed. | Medium: important so requests don't vanish half-done, but it builds on F1–F3 being in place first. | Scope Hints (Closing requests) + BG1 + BG3 |
 | F5 | Management reports | Ms. Kraus and the management board can see how quickly requests are actually being dealt with. | Medium: needed for BG4, but it depends on F1–F4 collecting data first, and residents don't use it day to day. | Scope Hints (Reports for management) + Problem bullet 4 + BG4 |
+| F6 | Handle out-of-hours emergencies | Residents can report an urgent problem at night or at the weekend and know someone on call will get it, instead of it sitting until the next working day. | High: right now nobody picks up urgent problems outside the caretakers' working hours, so things like leaks get worse overnight (BG2). | First Question 2 + Problem bullet 1 + BG2 |
 
 ### 5.2 Requirement catalogue
 
