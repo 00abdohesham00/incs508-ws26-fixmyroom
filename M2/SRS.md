@@ -260,6 +260,31 @@ R15 (C, F5): The system shall leave resident names, contact details and room num
 - Case-study trace: Known Constraint: personal data; Stakeholder: management board
 - Prototype trace: Management → Reports → report tables + "Export CSV" button
 
+[new] R16 (FR, F6): The system shall automatically flag an Urgent request as out-of-hours when it comes in outside the caretakers' scheduled working hours.
+- Priority: High
+- Case-study trace: First Question 2; Left Open: how caretakers work today
+- Prototype trace: Resident → Report a problem → out-of-hours notice after submit
+
+[new] R17 (FR, F6): The system shall let the head caretaker set which caretaker is on call for each night and weekend.
+- Priority: High
+- Case-study trace: First Question 2; Stakeholder: Mr. Dariusz Nowak
+- Prototype trace: Head caretaker → On-call rota → rota table
+
+[new] R18 (NFR, F6): The system shall notify the on-call caretaker within 5 minutes of an out-of-hours Urgent request being submitted.
+- Priority: High
+- Case-study trace: BG2; Problem bullet 1
+- Prototype trace: Caretaker → My jobs → emergency alert banner
+
+[new] R19 (FR, F6): The system shall pass an out-of-hours Urgent request on to the head caretaker if the on-call caretaker hasn't acknowledged it within 30 minutes.
+- Priority: Medium
+- Case-study trace: BG2; OQ-02
+- Prototype trace: Head caretaker → Request queue → "Escalated" badge
+
+[new] R20 (FR, F6): The system shall display the expected response time to a resident who submits an out-of-hours Urgent request, and warn them to call emergency services for fire, gas, or flooding.
+- Priority: Medium
+- Case-study trace: BG3; First Question 2
+- Prototype trace: Resident → Report a problem → out-of-hours notice after submit
+
 ## 6. Requirement rationale and validation
 
 The reasons below are based on the problems and business goals described in the case study, and no stakeholder has approved them yet. The assumptions and open questions they rely on are listed in §4.3, §4.4 and §9.
