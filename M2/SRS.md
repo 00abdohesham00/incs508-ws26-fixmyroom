@@ -39,6 +39,7 @@ FixMyRoom is created with the intention of covering the problems mentioned in 1.
 * F2- Allow the head caretaker to assign and schedule work for caretakers and contractors.
 * F3- Track open requests whether a problem is still a problem or whether it is in the process of being fixed.
 * F4- Closing of said requests once they are fixed and no longer a problem.
+* F6- Handle out-of-hours emergencies.
 
 
 This application does not allow for allocation of rooms, collection of rent or contractor invoicing as such things are out of scope.
@@ -107,7 +108,7 @@ There are three key business goals for this project:
 | Goal ID | Business Goal | Supporting Features |
 |---|---|---|
 | BG1 | No requests are misplaced. | F1, F4 |
-| BG2 | Urgent requests are dealt with quicker than at present. | F2 |
+| BG2 | Urgent requests are dealt with quicker than at present. | F2, F6 |
 | BG3 | Students are continually aware of the status of their request. | F3, F4 |
 
 ### 3.3 Relationship Between Features and Business Goals
@@ -138,6 +139,7 @@ These aspects are currently assumed as detailed in Section 4.3 (A1 to A8). They 
 * F-2 Allow the head caretaker to assign and schedule work for caretakers and contractors.
 * F-3 Track open requests whether a problem is still a problem or whether it is in the process of being fixed.
 * F-4 Closing of said requests once they are fixed and no longer a problem.
+* F-6 Handle out-of-hours emergencies.
 
 ### 4.2 Out of scope
 * OS-1 The management of rent be it payment or otherwise
@@ -374,8 +376,6 @@ Related requirement/s:
 
 R12 (C) - Residents’ names and contact information is anonymised 12 months following closure of a request.
 
-R15 (C) - Residents’ names, contact information and room number are not included in management reporting.
-
 Budget
 
 As the project is subject to a restricted budget, which must be endorsed by the CampusLiving management board, the development of FixMyRoom must consider the funds available. Features should then be listed and ordered in relation to their significance and relevance to stakeholders.
@@ -390,7 +390,6 @@ Consideration: Features and development expenditure should be reviewed so as to 
 |---|---|---|
 | Work in basements/ plant rooms | R06 | NFR |
 | Secure handling of residents’ personal data | R12 | C |
-| Residents’ personal data not included in management reporting | R15 | C |
 | Restricted project budget | No relevant requirement at present | Project constraint |
 
 These constraints should be addressed to ensure that the FixMyRoom system can be used in locations where caretakers operate, that it securely handles residents’ personal data and that the project is delivered within budgetary limits.
@@ -437,7 +436,7 @@ There are no appendices for Milestone 1.
 ## Pre-submission count and quality check
 
 - [x] Official Week 7 template headings and required sections have been followed.
-- [x]Exactly five features are present: F1–F4 and F6.
+- [x] Exactly five features are present: F1–F4 and F6.
 - [x] Exactly seventeen active requirements are present: R01–R12 and R16–R20.
 - [x] Every requirement has one unique ID, one classification (FR/NFR/C), and one feature assignment.
 - [x] Every requirement traces to evidence in the assigned case description or a recorded stakeholder decision.
