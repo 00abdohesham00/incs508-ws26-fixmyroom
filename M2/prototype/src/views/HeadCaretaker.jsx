@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react';
-import { AlertCircle, ArrowUpRight, CalendarCheck, ClipboardList, Filter, Gauge, Lock, Search, UserX } from 'lucide-react';
+import { AlertCircle, ArrowUpRight, CalendarCheck, ClipboardList, Filter, Gauge, Lock, Search, ShieldAlert, UserX } from 'lucide-react';
 import { STATUSES, URGENCIES, WORKERS, isOpen, locationText, userById } from '../data.js';
 import { statusLabel, fmtDate } from '../i18n.js';
 import { Field, Modal, Stat, StatusPill, UrgencyPill, Timeline, EmailList } from '../ui.jsx';
 import ReqTag from '../ReqTag.jsx';
 
-export function RequestQueue({ requests, onOpen }) {
+export function RequestQueue({ requests, onOpen, escalated = 0, onShowOoh }) {
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState('open');
   const [urgency, setUrgency] = useState('all');
@@ -19,6 +19,7 @@ export function RequestQueue({ requests, onOpen }) {
   const open = requests.filter(isOpen);
   return <section>
     <div className="page-heading"><div><div className="eyebrow">HEAD CARETAKER</div><h1>Request queue</h1><p>Set the urgency of new requests and assign each one to a caretaker or contractor with a date.</p></div></div>
+    {escalated > 0 && <button className="escalation-banner as-button" onClick={onShowOoh}><ShieldAlert size={18}/><div><strong>{escalated} out-of-hours urgent request{escalated > 1 ? 's' : ''} passed to you</strong><small>Not acknowledged by the on-call caretaker within 30 minutes – open Out-of-hours</small></div><ReqTag ids={['R19']}/></button>}
     <div className="stats-grid">
       <Stat icon={AlertCircle} label="Urgency not set" value={open.filter(r => !r.urgency).length} note="Need a decision" tone="orange"/>
       <Stat icon={Gauge} label="Urgent & open" value={open.filter(r => r.urgency === 'Urgent').length} note="Handle first" tone="purple"/>
@@ -33,7 +34,7 @@ export function RequestQueue({ requests, onOpen }) {
       <tbody>{list.length ? list.map(r => <tr key={r.id} className="click-row" onClick={() => onOpen(r.id)}>
         <td><div className="request-name">{r.category}: {r.description.slice(0, 48)}{r.description.length > 48 ? '…' : ''}</div><small>{r.id} · {r.residentName}</small></td>
         <td><span className="location-cell">{r.building}</span><small>{r.locationType === 'room' ? `Room ${r.location}` : r.location}</small></td>
-        <td><UrgencyPill urgency={r.urgency}/></td><td><StatusPill status={r.status}/></td>
+        <td><UrgencyPill urgency={r.urgency}/>{r.outOfHours && <span className="pill ooh">Out of hours</span>}</td><td><StatusPill status={r.status}/></td>
         <td>{r.assignee ? <div className="assignee"><span className="mini-avatar">{userById(r.assignee).name.split(' ').map(x => x[0]).join('').slice(0, 2)}</span>{userById(r.assignee).name}</div> : <span className="muted">Unassigned</span>}</td>
         <td>{r.scheduled ? fmtDate('en', r.scheduled) : '—'}</td>
         <td><button className="row-arrow" aria-label="Open request"><ArrowUpRight size={16}/></button></td></tr>)
@@ -48,7 +49,8 @@ export function HeadDetail({ req, onClose, onUrgency, onAssign }) {
   const editable = req.status !== 'closed' && req.status !== 'resolved';
   const changed = assignee !== (req.assignee || '') || date !== (req.scheduled || '');
   return <Modal onClose={onClose} wide eyebrow={`${req.id} · REPORTED ${fmtDate('en', req.createdAt)}`} title={`${req.category} – ${req.locationType === 'room' ? 'room' : 'shared area'}`} subtitle={locationText(req)}>
-    <div className="detail-tags"><StatusPill status={req.status}/><UrgencyPill urgency={req.urgency}/></div>
+    <div className="detail-tags"><StatusPill status={req.status}/><UrgencyPill urgency={req.urgency}/>{req.outOfHours && <><span className="pill ooh">Out of hours</span><ReqTag ids={['R16']}/></>}</div>
+    {req.outOfHours && <p className="muted small">Submitted outside working hours and marked as an emergency by the resident, so it was flagged Urgent and sent to the on-call caretaker. You can change the urgency here.</p>}
     <div className="detail-description"><strong>Issue description</strong><p>{req.description}</p><small>Reported by {req.residentName}{req.anonymised ? ' (personal data removed after 12 months)' : ''}</small></div>
 
     <div className="section-block"><h4>Urgency <ReqTag ids={['R04']}/></h4>

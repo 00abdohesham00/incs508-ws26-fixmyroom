@@ -1,6 +1,7 @@
 // Demo data, domain rules and persistence for the FixMyRoom prototype.
-// Everything here is illustrative. Values marked "ASSUMPTION" must match M1/SRS.md.
+// Everything here is illustrative. Values marked "ASSUMPTION" must match M2/SRS.md.
 import { emailFor } from './i18n.js';
+import { seedOncall } from './oncall.js';
 
 export const HOUR = 3600e3;
 export const DAY = 24 * HOUR;
@@ -13,10 +14,6 @@ export const STATUSES = ['submitted', 'scheduled', 'in_progress', 'resolved', 'r
 export const DESCRIPTION_MAX = 1000;            // R01
 export const REOPEN_DAYS = 7;                   // R11
 export const ANONYMISE_MONTHS = 12;             // R12
-
-// ASSUMPTION A2 (SRS §4.3): stated targets, not yet validated with the stakeholder.
-// Values are in calendar hours, counted from submission until resolution.
-export const RESPONSE_TARGET_HOURS = { Urgent: 24, Normal: 5 * 24, Low: 14 * 24 };
 
 export const USERS = [
   { id: 'u-maya', role: 'resident', name: 'Maya Schmidt', email: 'maya.schmidt@student.example', building: 'Building A', room: 'A-204' },
@@ -105,57 +102,12 @@ export function seedRequests(now = Date.now()) {
   ];
 }
 
-// ---------- 12 months of historical request data for management reports (R13–R15) ----------
-function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-const FIRST = ['Lena', 'Omar', 'Mei', 'Tobias', 'Aisha', 'Jan', 'Sofia', 'Kwame', 'Elif', 'Paul'];
-const LAST = ['Becker', 'Hassan', 'Chen', 'Richter', 'Okafor', 'Novak', 'Rossi', 'Mensah', 'Yilmaz', 'Lang'];
-
-export function historicalRequests(perMonth = 45, seed = 2026, now = Date.now()) {
-  const rand = rng(seed), out = [];
-  const start = addMonths(new Date(now), -12).getTime();
-  const total = perMonth * 12;
-  for (let i = 0; i < total; i++) {
-    const urgency = URGENCIES[rand() < 0.2 ? 0 : rand() < 0.65 ? 1 : 2];
-    const created = start + rand() * (now - start - 2 * DAY);
-    const hours = RESPONSE_TARGET_HOURS[urgency] * (0.15 + rand() * 1.4);   // ~70% within target
-    const resolved = created + hours * HOUR;
-    if (resolved > now) continue;
-    out.push({ id: `H-${i}`, urgency, building: BUILDINGS[Math.floor(rand() * 3)], category: CATEGORIES[Math.floor(rand() * CATEGORIES.length)],
-      createdAt: new Date(created).toISOString(), resolvedAt: new Date(resolved).toISOString(),
-      // personal data exists in the source records – the report must NOT include it (R15)
-      residentName: `${FIRST[Math.floor(rand() * 10)]} ${LAST[Math.floor(rand() * 10)]}`, residentEmail: 'resident@student.example', location: `X-${100 + Math.floor(rand() * 300)}` });
-  }
-  return out;
-}
-
-// ---------- monthly management report (R13), built from aggregates only (R15) ----------
-export const monthKey = d => { const x = new Date(d); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}`; };
-export function lastMonths(n = 12, now = new Date()) { return Array.from({ length: n }, (_, i) => monthKey(addMonths(new Date(now.getFullYear(), now.getMonth(), 1), -i))); }
-
-export function buildMonthlyReport(records, month) {
-  const inMonth = records.filter(r => r.resolvedAt && monthKey(r.resolvedAt) === month && r.urgency);
-  const rows = URGENCIES.map(u => {
-    const list = inMonth.filter(r => r.urgency === u);
-    const within = list.filter(r => (new Date(r.resolvedAt) - new Date(r.createdAt)) <= RESPONSE_TARGET_HOURS[u] * HOUR).length;
-    return { urgency: u, targetHours: RESPONSE_TARGET_HOURS[u], resolved: list.length, within, percent: list.length ? Math.round(within / list.length * 1000) / 10 : null };
-  });
-  const byBuilding = BUILDINGS.map(b => ({ building: b, resolved: inMonth.filter(r => r.building === b).length }));
-  return { month, rows, byBuilding, totalResolved: inMonth.length };   // no names, contact details or room numbers
-}
-
-export function reportToCsv(rep) {
-  const lines = ['Month,Urgency,Target (hours),Resolved,Within target,% within target'];
-  rep.rows.forEach(r => lines.push([rep.month, r.urgency, r.targetHours, r.resolved, r.within, r.percent ?? ''].join(',')));
-  lines.push('', 'Month,Building,Resolved');
-  rep.byBuilding.forEach(b => lines.push([rep.month, b.building, b.resolved].join(',')));
-  return lines.join('\n');
-}
-
 // ---------- persistence ----------
-const KEY = 'fixmyroom-v2';
+const KEY = 'fixmyroom-m2';
+const CARETAKERS = ['u-anna', 'u-peter'];
 export function loadState() {
-  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.requests)) return s; } catch {}
-  return { requests: seedRequests(), nextId: 1007, langs: { 'u-maya': 'en', 'u-lukas': 'de' }, outbox: [] };
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.requests)) return { oncall: seedOncall(CARETAKERS), alerts: [], ...s }; } catch {}
+  return { requests: seedRequests(), nextId: 1007, langs: { 'u-maya': 'en', 'u-lukas': 'de' }, outbox: [], oncall: seedOncall(CARETAKERS), alerts: [] };
 }
 export function saveState(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} }
 export function resetState() { try { localStorage.removeItem(KEY); } catch {} }

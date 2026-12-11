@@ -1,19 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
-import { BarChart3, CalendarDays, CalendarClock, ClipboardList, FilePlus2, Inbox, Languages, Menu, RotateCcw, Tag, Wrench, X } from 'lucide-react';
+import { BellRing, CalendarDays, ClipboardList, Clock, FilePlus2, Inbox, Languages, Menu, Moon, RotateCcw, ShieldCheck, Tag, Wrench, X } from 'lucide-react';
 import { ROLE_LABEL, USERS, applyStatus, loadState, resetState, runSystemJobs, saveState, userById } from './data.js';
 import { LANGS, t } from './i18n.js';
 import { MyRequests, ReportForm, ResidentDetail } from './views/Resident.jsx';
 import { HeadDetail, RequestQueue } from './views/HeadCaretaker.jsx';
 import { MyJobs, NetworkBanner, WorkerDetail } from './views/Worker.jsx';
-import { Reports } from './views/Management.jsx';
+import { DataRetention } from './views/Management.jsx';
 import Traceability from './views/Traceability.jsx';
-import RoomAccess from './views/RoomAccess.jsx';
+import { HeadOutOfHours, WorkerOnCall } from './views/OutOfHours.jsx';
+import { CLOCKS, createAlert, demoNow, fastForward, isOutOfHours, runEscalation, shiftKey } from './oncall.js';
 
 const PAGES = {
-  resident: [{ key: 'mine', icon: Inbox, label: l => t(l, 'myRequests') }, { key: 'report', icon: FilePlus2, label: l => t(l, 'report') }, { key: 'access', icon: CalendarClock, label: () => 'Room access' }],
-  head: [{ key: 'queue', icon: ClipboardList, label: () => 'Request queue' }, { key: 'access', icon: CalendarClock, label: () => 'Room access' }],
-  worker: [{ key: 'jobs', icon: Wrench, label: () => 'My jobs' }, { key: 'access', icon: CalendarClock, label: () => 'Room visits' }],
-  management: [{ key: 'reports', icon: BarChart3, label: () => 'Reports' }, { key: 'access', icon: CalendarClock, label: () => 'Room visits' }]
+  resident: [{ key: 'mine', icon: Inbox, label: l => t(l, 'myRequests') }, { key: 'report', icon: FilePlus2, label: l => t(l, 'report') }],
+  head: [{ key: 'queue', icon: ClipboardList, label: () => 'Request queue' }, { key: 'ooh', icon: Moon, label: () => 'Out-of-hours' }],
+  worker: [{ key: 'jobs', icon: Wrench, label: () => 'My jobs' }, { key: 'oncall', icon: BellRing, label: () => 'On-call alerts' }],
+  management: [{ key: 'retention', icon: ShieldCheck, label: () => 'Data retention' }]
 };
 const TRACE_PAGE = { key: 'trace', icon: Tag, label: () => 'Traceability' };
 
@@ -22,7 +23,8 @@ function storedSet(k, v) { try { localStorage.setItem(k, v); } catch {} }
 
 function withJobs(s) {
   const r = runSystemJobs(s.requests, id => s.langs[id] || 'en');
-  return r.closed || r.anonymised ? { ...s, requests: r.requests } : s;
+  const e = runEscalation(s.alerts);                                  // R19
+  return r.closed || r.anonymised || e.escalated ? { ...s, requests: r.requests, alerts: e.alerts } : s;
 }
 
 export default function App() {
@@ -34,6 +36,11 @@ export default function App() {
   const [mobileNav, setMobileNav] = useState(false);
   const [showTags, setShowTags] = useState(() => storedGet('fixmyroom-show-tags', 'true') !== 'false');
   const [toast, setToast] = useState('');
+  // F6 – demo clock so out-of-hours behaviour can be shown at any time of day
+  const [clock, setClock] = useState(() => CLOCKS[storedGet('fixmyroom-clock', 'real')] ? storedGet('fixmyroom-clock', 'real') : 'real');
+  const now = demoNow(clock);
+  const outOfHours = isOutOfHours(now);
+  useEffect(() => storedSet('fixmyroom-clock', clock), [clock]);
   // R06 – network state for caretakers / contractors
   const [browserOnline, setBrowserOnline] = useState(() => navigator.onLine);
   const [simOffline, setSimOffline] = useState(false);
@@ -86,14 +93,22 @@ export default function App() {
   const update = (id, fn) => setState(s => ({ ...s, requests: s.requests.map(r => r.id === id ? fn(r) : r) }));
 
   // ----- actions -----
-  function submitRequest(data) {
+  function submitRequest(data, emergency) {
     const id = `FMR-${state.nextId}`;
+    // R16 – an emergency reported outside working hours is flagged Urgent + out-of-hours automatically
+    const ooh = Boolean(emergency) && outOfHours;
     const base = { id, residentId: user.id, residentName: user.name, residentEmail: user.email, building: user.building, ...data,
-      urgency: null, assignee: null, scheduled: '', status: 'submitted', createdAt: new Date().toISOString(), resolvedAt: null, closedAt: null, completionNote: '', history: [], emails: [], anonymised: false };
-    const req = applyStatus(base, 'submitted', { by: user.name, lang });
-    setState(s => ({ ...s, nextId: s.nextId + 1, requests: [req, ...s.requests] }));
-    return id;
+      urgency: ooh ? 'Urgent' : null, outOfHours: ooh, assignee: null, scheduled: '', status: 'submitted', createdAt: new Date().toISOString(), resolvedAt: null, closedAt: null, completionNote: '', history: [], emails: [], anonymised: false };
+    const req = applyStatus(base, 'submitted', { by: user.name, lang, note: ooh ? 'Emergency reported outside working hours – flagged Urgent (out of hours) and sent to the on-call caretaker' : '' });
+    // R18 – notify the on-call caretaker for the current shift
+    const oncallId = state.oncall[shiftKey(now)];
+    setState(s => ({ ...s, nextId: s.nextId + 1, requests: [req, ...s.requests], alerts: ooh ? [createAlert(id, oncallId), ...s.alerts] : s.alerts }));
+    if (ooh) setToast(oncallId ? `${id}: on-call caretaker ${userById(oncallId).name} notified` : `${id}: nobody on call – passed to the head caretaker`);
+    return { id, ooh };
   }
+  const setOncall = (key, id) => { if (user.role !== 'head') return; setState(s => ({ ...s, oncall: { ...s.oncall, [key]: id } })); setToast(id ? `${userById(id).name} is on call` : 'Nobody on call for this shift'); };
+  const ackAlert = id => setState(s => ({ ...s, alerts: s.alerts.map(a => a.id === id && a.to === user.id && !a.ackAt && !a.escalatedAt ? { ...a, ackAt: new Date().toISOString() } : a) }));
+  const letTimePass = () => { setState(s => withJobs({ ...s, alerts: fastForward(s.alerts) })); setToast('Demo: 31 minutes passed'); };
   const setUrgency = (id, urgency) => { if (user.role !== 'head') return; update(id, r => ({ ...r, urgency })); setToast(`${id}: urgency set to ${urgency}`); };
   function assign(id, assignee, scheduled) {
     if (user.role !== 'head') return;
@@ -145,17 +160,19 @@ export default function App() {
       <header className="topbar"><button className="mobile-menu" onClick={() => setMobileNav(true)}><Menu/></button><div className="breadcrumb">{ROLE_LABEL[user.role]} <span>/</span> <strong>{current.label(lang)}</strong></div>
         <div className="top-actions">
           {user.role === 'resident' && <div className="lang-switch" title="R09"><Languages size={15}/>{Object.entries(LANGS).map(([k, v]) => <button key={k} className={lang === k ? 'on' : ''} onClick={() => setLang(k)}>{v}</button>)}</div>}
-          <button className={`tag-toggle ${showTags ? 'on' : ''}`} onClick={() => setShowTags(v => !v)} title="Show or hide R01–R15 badges in the interface"><Tag size={14}/> Requirement tags: {showTags ? 'on' : 'off'}</button>
-          <span className="date-label"><CalendarDays size={15}/> {new Date().toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</span>
+          <label className={`clock-select ${outOfHours ? 'ooh' : ''}`} title="Demo clock for F6 (out-of-hours)"><Clock size={14}/><select value={clock} onChange={e => setClock(e.target.value)}>{Object.entries(CLOCKS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
+          <button className={`tag-toggle ${showTags ? 'on' : ''}`} onClick={() => setShowTags(v => !v)} title="Show or hide requirement badges in the interface"><Tag size={14}/> Requirement tags: {showTags ? 'on' : 'off'}</button>
+          <span className="date-label"><CalendarDays size={15}/> {now.toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</span>
         </div></header>
       <div className="content">
         {current.key === 'mine' && <MyRequests requests={visible} lang={lang} onOpen={setOpenId} onNew={() => setPage('report')}/>}
-        {current.key === 'report' && <ReportForm key={user.id} user={user} lang={lang} requests={state.requests} onSubmit={submitRequest} onDone={() => setPage('mine')} onOpen={id => { setPage('mine'); setOpenId(id); }}/>}
-        {current.key === 'queue' && <RequestQueue requests={state.requests} onOpen={setOpenId}/>}
+        {current.key === 'report' && <ReportForm key={user.id} user={user} lang={lang} requests={state.requests} outOfHours={outOfHours} onSubmit={submitRequest} onDone={() => setPage('mine')} onOpen={id => { setPage('mine'); setOpenId(id); }}/>}
+        {current.key === 'queue' && <RequestQueue requests={state.requests} onOpen={setOpenId} escalated={state.alerts.filter(a => a.escalatedAt && !a.ackAt).length} onShowOoh={() => setPage('ooh')}/>}
         {current.key === 'jobs' && <MyJobs user={user} requests={state.requests} outbox={state.outbox} onOpen={setOpenId}
           banner={<NetworkBanner online={online} simOffline={simOffline} setSimOffline={setSimOffline} outbox={state.outbox} lastSync={lastSync}/>}/>}
-        {current.key === 'reports' && <Reports requests={state.requests} onRetention={runRetention}/>}
-        {current.key === 'access' && <RoomAccess user={user} onToast={setToast}/>}
+        {current.key === 'ooh' && <HeadOutOfHours state={state} now={now} onSetOncall={setOncall} onFastForward={letTimePass}/>}
+        {current.key === 'oncall' && <WorkerOnCall user={user} state={state} now={now} onAck={ackAlert} onFastForward={letTimePass}/>}
+        {current.key === 'retention' && <DataRetention requests={state.requests} onRetention={runRetention}/>}
         {current.key === 'trace' && <Traceability/>}
       </div>
       <footer>FixMyRoom prototype <span>•</span> Illustrative data, simulated login and e-mail – not a live maintenance service</footer>

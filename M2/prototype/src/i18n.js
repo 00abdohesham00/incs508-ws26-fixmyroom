@@ -1,4 +1,4 @@
-// Resident-facing language support (R09): English and German.
+// Resident-facing language support (R09): English and German, including the F6 out-of-hours messages (R20).
 
 export const LANGS = { en: 'English', de: 'Deutsch' };
 
@@ -26,7 +26,11 @@ const UI = {
     reopen: 'Not fixed – reopen', confirmFixed: 'Yes, it is fixed', reopenUntil: 'You can reopen this request until',
     reopenClosed: 'The 7-day reopen period has ended.', reopenReason: 'What is still wrong?', reopenPh: 'Describe what is still not working…',
     completion: 'Completion note', reported: 'Reported', language: 'Language', by: 'by', chars: 'characters',
-    awaitingYou: 'Please check the repair', location: 'Location', lastUpdate: 'Last update'
+    awaitingYou: 'Please check the repair', location: 'Location', lastUpdate: 'Last update',
+    oohTitle: 'Outside working hours', oohText: 'Caretakers work {hours}. Outside these hours only emergencies are handled, by the on-call caretaker.',
+    emergency: 'This is an emergency', emergencyHint: 'A safety risk, or no water, heating, electricity or working door lock.',
+    oohPill: 'Out of hours', expectedTitle: 'Expected response time', expectedText: 'The on-call caretaker has been notified. Expect a response within about {min} minutes.',
+    call112: 'For fire, gas or flooding, call the emergency services on 112 immediately. Do not wait for FixMyRoom.'
   },
   de: {
     myRequests: 'Meine Anfragen', report: 'Problem melden', myRequestsSub: 'Alle Ihre gemeldeten Anfragen mit aktuellem Status und vollständigem Verlauf.',
@@ -42,11 +46,15 @@ const UI = {
     reopen: 'Nicht behoben – wieder öffnen', confirmFixed: 'Ja, es ist behoben', reopenUntil: 'Sie können diese Anfrage wieder öffnen bis',
     reopenClosed: 'Die 7-tägige Frist zum Wiederöffnen ist abgelaufen.', reopenReason: 'Was ist noch nicht in Ordnung?', reopenPh: 'Beschreiben Sie, was noch nicht funktioniert…',
     completion: 'Abschlussnotiz', reported: 'Gemeldet', language: 'Sprache', by: 'von', chars: 'Zeichen',
-    awaitingYou: 'Bitte prüfen Sie die Reparatur', location: 'Ort', lastUpdate: 'Letzte Änderung'
+    awaitingYou: 'Bitte prüfen Sie die Reparatur', location: 'Ort', lastUpdate: 'Letzte Änderung',
+    oohTitle: 'Außerhalb der Arbeitszeit', oohText: 'Hausmeister arbeiten {hours}. Außerhalb dieser Zeiten werden nur Notfälle vom Bereitschaftsdienst bearbeitet.',
+    emergency: 'Dies ist ein Notfall', emergencyHint: 'Gefahr für die Sicherheit oder kein Wasser, keine Heizung, kein Strom oder kein funktionierendes Türschloss.',
+    oohPill: 'Außerhalb der Arbeitszeit', expectedTitle: 'Erwartete Reaktionszeit', expectedText: 'Der Bereitschafts-Hausmeister wurde benachrichtigt. Rechnen Sie mit einer Reaktion innerhalb von etwa {min} Minuten.',
+    call112: 'Bei Feuer, Gas oder Wasserschaden rufen Sie sofort den Notruf 112 an. Warten Sie nicht auf FixMyRoom.'
   }
 };
 
-export const t = (lang, key) => UI[lang]?.[key] ?? UI.en[key] ?? key;
+export const t = (lang, key, vars = {}) => Object.entries(vars).reduce((x, [k, v]) => x.replace(`{${k}}`, v), UI[lang]?.[key] ?? UI.en[key] ?? key);
 export const statusLabel = (lang, s) => STATUS[lang]?.[s] ?? STATUS.en[s] ?? s;
 export const categoryLabel = (lang, c) => CATEGORY[lang]?.[c] ?? c;
 export const fmt = (lang, iso) => iso ? new Date(iso).toLocaleString(lang === 'de' ? 'de-DE' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' }) : '';

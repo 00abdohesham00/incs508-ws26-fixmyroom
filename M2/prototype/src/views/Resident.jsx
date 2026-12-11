@@ -1,9 +1,18 @@
 import { useState } from 'react';
-import { AlertCircle, CheckCircle2, ChevronRight, FilePlus2, Info, RotateCcw } from 'lucide-react';
+import { AlertCircle, AlertTriangle, CheckCircle2, ChevronRight, Clock3, FilePlus2, Info, Moon, RotateCcw } from 'lucide-react';
 import { CATEGORIES, DAY, DESCRIPTION_MAX, REOPEN_DAYS, SHARED_AREAS, isOpen } from '../data.js';
 import { t, categoryLabel, fmt, fmtDate } from '../i18n.js';
 import { Field, Modal, StatusPill, Timeline, EmailList } from '../ui.jsx';
 import ReqTag from '../ReqTag.jsx';
+import { EXPECTED_RESPONSE_MIN, WORK_HOURS_TEXT } from '../oncall.js';
+
+export const OohPill = ({ lang }) => <span className="pill ooh"><Moon size={11}/>&nbsp;{t(lang, 'oohPill')}</span>;
+
+// R20 – expected response time and emergency-services warning
+export function OohNotice({ lang }) {
+  return <div className="ooh-notice"><div className="ooh-expected"><Clock3 size={18}/><div><strong>{t(lang, 'expectedTitle')}</strong><p>{t(lang, 'expectedText', { min: EXPECTED_RESPONSE_MIN })}</p></div><ReqTag ids={['R20']}/></div>
+    <div className="ooh-112"><AlertTriangle size={18}/><strong>{t(lang, 'call112')}</strong></div></div>;
+}
 
 const whereText = (lang, r) => r.locationType === 'room' ? `${r.building} · ${lang === 'de' ? 'Zimmer' : 'Room'} ${r.location}` : `${r.building} · ${r.location}`;
 
@@ -15,7 +24,7 @@ export function MyRequests({ requests, lang, onOpen, onNew }) {
       <div className="card-list">{requests.map(r => {
         const last = r.history[r.history.length - 1];
         return <button key={r.id} className="request-card" onClick={() => onOpen(r.id)}>
-          <div className="rc-main"><div className="rc-top"><strong>{r.id}</strong><StatusPill status={r.status} lang={lang}/><ReqTag ids={['R07', 'R09']}/>{r.status === 'resolved' && <span className="pill attention">{t(lang, 'awaitingYou')}</span>}</div>
+          <div className="rc-main"><div className="rc-top"><strong>{r.id}</strong><StatusPill status={r.status} lang={lang}/><ReqTag ids={['R07', 'R09']}/>{r.outOfHours && <OohPill lang={lang}/>}{r.status === 'resolved' && <span className="pill attention">{t(lang, 'awaitingYou')}</span>}</div>
             <div className="rc-title">{categoryLabel(lang, r.category)} · {whereText(lang, r)}</div>
             <small>{t(lang, 'lastUpdate')}: {fmt(lang, last.at)}</small></div>
           <ChevronRight size={18}/></button>;
@@ -23,8 +32,8 @@ export function MyRequests({ requests, lang, onOpen, onNew }) {
   </section>;
 }
 
-export function ReportForm({ user, lang, requests, onSubmit, onDone, onOpen }) {
-  const empty = { locationType: 'room', area: SHARED_AREAS[0], category: '', description: '' };
+export function ReportForm({ user, lang, requests, outOfHours, onSubmit, onDone, onOpen }) {
+  const empty = { locationType: 'room', area: SHARED_AREAS[0], category: '', description: '', emergency: false };
   const [form, setForm] = useState(empty);
   const [created, setCreated] = useState(null);
   const set = patch => setForm(f => ({ ...f, ...patch }));
@@ -35,14 +44,15 @@ export function ReportForm({ user, lang, requests, onSubmit, onDone, onOpen }) {
 
   function submit(e) {
     e.preventDefault();
-    const id = onSubmit({ locationType: form.locationType, location: form.locationType === 'room' ? user.room : form.area, category: form.category, description: form.description.trim() });
-    setCreated(id); setForm(empty);
+    const res = onSubmit({ locationType: form.locationType, location: form.locationType === 'room' ? user.room : form.area, category: form.category, description: form.description.trim() }, outOfHours && form.emergency);
+    setCreated(res); setForm(empty);
   }
 
   if (created) return <section className="narrow">
     <div className="panel confirm-panel"><CheckCircle2 size={40}/><h1>{t(lang, 'confirmTitle')} <ReqTag ids={['R02']}/></h1>
-      <p>{t(lang, 'confirmText')}</p><div className="ref-number">{created}</div><p className="muted">{t(lang, 'confirmHint')}</p>
-      <div className="modal-actions center"><button className="secondary-btn" onClick={onDone}>{t(lang, 'backToList')}</button><button className="primary-btn" onClick={() => { onOpen(created); }}>{t(lang, 'viewRequest')}</button></div></div>
+      <p>{t(lang, 'confirmText')}</p><div className="ref-number">{created.id}</div><p className="muted">{t(lang, 'confirmHint')}</p>
+      {created.ooh && <><div className="ooh-flag"><OohPill lang={lang}/><ReqTag ids={['R16']}/></div><OohNotice lang={lang}/></>}
+      <div className="modal-actions center"><button className="secondary-btn" onClick={onDone}>{t(lang, 'backToList')}</button><button className="primary-btn" onClick={() => { onOpen(created.id); }}>{t(lang, 'viewRequest')}</button></div></div>
   </section>;
 
   return <section className="narrow">
@@ -67,6 +77,11 @@ export function ReportForm({ user, lang, requests, onSubmit, onDone, onOpen }) {
         {duplicates.length > 0 && <><p>{t(lang, 'dupText')}</p><ul>{duplicates.map(d => <li key={d.id}><strong>{d.id}</strong> · <StatusPill status={d.status} lang={lang}/> · {d.description} <small>({t(lang, 'reported')} {fmtDate(lang, d.createdAt)})</small></li>)}</ul></>}
       </div>}
 
+      {outOfHours && <div className="ooh-panel"><div className="dup-head"><Moon size={16}/><strong>{t(lang, 'oohTitle')}</strong><ReqTag ids={['R16', 'R20']}/></div>
+        <p>{t(lang, 'oohText', { hours: WORK_HOURS_TEXT })}</p>
+        <label className="check-row"><input type="checkbox" checked={form.emergency} onChange={e => set({ emergency: e.target.checked })}/><span><strong>{t(lang, 'emergency')}</strong><small>{t(lang, 'emergencyHint')}</small></span></label>
+        <div className="ooh-112"><AlertTriangle size={16}/><strong>{t(lang, 'call112')}</strong></div></div>}
+
       <Field label={t(lang, 'description')} hint={`${form.description.length} / ${DESCRIPTION_MAX} ${t(lang, 'chars')}`}>
         <textarea required rows="5" maxLength={DESCRIPTION_MAX} placeholder={t(lang, 'descPh')} value={form.description} onChange={e => set({ description: e.target.value })}/>
       </Field>
@@ -81,8 +96,9 @@ export function ResidentDetail({ req, lang, onClose, onReopen, onConfirm }) {
   const canReopen = req.status === 'resolved' && deadline > new Date();
   const autoClosed = req.status === 'closed' && req.history[req.history.length - 1]?.by === 'System';
   return <Modal onClose={onClose} wide eyebrow={`${req.id} · ${t(lang, 'reported').toUpperCase()} ${fmtDate(lang, req.createdAt)}`} title={categoryLabel(lang, req.category)} subtitle={whereText(lang, req)}>
-    <div className="detail-tags"><StatusPill status={req.status} lang={lang}/><ReqTag ids={['R07', 'R09']}/><span className="pill unset">{t(lang, 'urgency')}: {req.urgency || t(lang, 'notSet')}</span></div>
+    <div className="detail-tags"><StatusPill status={req.status} lang={lang}/><ReqTag ids={['R07', 'R09']}/>{req.outOfHours && <OohPill lang={lang}/>}<span className="pill unset">{t(lang, 'urgency')}: {req.urgency || t(lang, 'notSet')}</span></div>
     <div className="detail-description"><strong>{t(lang, 'description')}</strong><p>{req.description}</p></div>
+    {req.outOfHours && isOpen(req) && <OohNotice lang={lang}/>}
     {req.completionNote && req.status !== 'reopened' && <div className="detail-description"><strong>{t(lang, 'completion')}</strong><p>{req.completionNote}</p></div>}
 
     {req.status === 'resolved' && <div className="reopen-box"><div className="dup-head"><RotateCcw size={16}/><strong>{t(lang, 'reopenUntil')} {fmt(lang, deadline.toISOString())}</strong><ReqTag ids={['R11']}/></div>

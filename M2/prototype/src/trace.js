@@ -1,6 +1,7 @@
 // Requirement → prototype traceability data.
 //
-// `label`, `type`, `feature` and the feature names are copied verbatim from M1/SRS.md.
+// `label`, `type`, `feature`, `status` and the feature names are copied verbatim from M2/SRS.md (Itr2).
+// `status` is the SRS change tag ('' = unchanged, 'new', 'modified', 'deleted').
 // `where` and `demo` describe the prototype. If the SRS changes, update this file to match.
 // UI elements that demonstrate a requirement carry <ReqTag ids={['R01']} /> (see src/ReqTag.jsx).
 
@@ -9,8 +10,10 @@ export const FEATURES = [
   { id: 'F2', name: 'Assign and schedule work' },
   { id: 'F3', name: 'Track request status' },
   { id: 'F4', name: 'Close requests' },
-  { id: 'F5', name: 'Management reports' }
+  { id: 'F6', name: 'Handle out-of-hours emergencies' }
 ];
+// Removed in Itr2 – its requirements are kept below with status 'deleted' and are not in the prototype.
+export const REMOVED_FEATURES = [{ id: 'F5', name: 'Management reports' }];
 
 export const TRACE = [
   { id: 'R01', feature: 'F1', type: 'FR',
@@ -59,20 +62,32 @@ export const TRACE = [
     demo: 'As Maya, open FMR-1004 (resolved 2 days ago): the reopen button shows the deadline. FMR-1005 was resolved 9 days ago and was closed automatically – no reopen possible.' },
   { id: 'R12', feature: 'F4', type: 'C',
     label: "The system shall anonymise the resident's name and contact details on a request 12 months after the request is Closed.",
-    where: 'Management → Data retention panel (+ request FMR-0870 in the head caretaker queue)',
+    where: 'Management → Data retention (+ request FMR-0870 in the head caretaker queue)',
     demo: 'Sign in as Sabine Kraus. Data retention lists FMR-0870, closed more than 12 months ago, with name and e-mail removed. "Run retention job now" re-runs the check.' },
-  { id: 'R13', feature: 'F5', type: 'FR',
-    label: 'The system shall produce a monthly report showing, for each urgency level, the percentage of requests resolved within the response-time target in A2.',
-    where: 'Management → Monthly report table',
-    demo: 'As Sabine, pick a month: the table shows Urgent / Normal / Low with target, resolved, within target and %. Targets come from RESPONSE_TARGET_HOURS (assumption A2) in src/data.js.' },
-  { id: 'R14', feature: 'F5', type: 'NFR',
-    label: 'The system shall generate the monthly management report within 10 seconds when it covers up to 12 months of request data.',
-    where: 'Management → "Generated in … ms" + 12-month stress test',
-    demo: 'As Sabine, click "Generate report" – the time taken is shown against the 10 s limit. "Stress test" generates 12 months × 1,000 requests and times the report.' },
-  { id: 'R15', feature: 'F5', type: 'C',
-    label: 'The system shall leave resident names, contact details and room numbers out of all management reports.',
-    where: 'Management → report table, per-building table and CSV export',
-    demo: 'As Sabine, inspect the report and click "Export CSV": only urgency, building and counts appear – no names, e-mails or room numbers, although the source data contains them.' }
+  { id: 'R13', feature: 'F5', type: 'FR', status: 'deleted', label: "The system shall produce a monthly report showing, for each urgency level, the percentage of requests resolved within the response-time target in A2.", where: '', demo: 'Removed from the prototype together with F5 (Management reports).' },
+  { id: 'R14', feature: 'F5', type: 'NFR', status: 'deleted', label: "The system shall generate the monthly management report within 10 seconds when it covers up to 12 months of request data.", where: '', demo: 'Removed from the prototype together with F5 (Management reports).' },
+  { id: 'R15', feature: 'F5', type: 'C', status: 'deleted', label: "The system shall leave resident names, contact details and room numbers out of all management reports.", where: '', demo: 'Removed from the prototype together with F5 (Management reports).' },
+  { id: 'R16', feature: 'F6', type: 'FR', status: 'new',
+    label: "The system shall automatically flag an Urgent request as out-of-hours when it comes in outside the caretakers' scheduled working hours.",
+    where: 'Resident → Report a problem (out-of-hours panel) → confirmation; Head caretaker → Request queue (Out of hours pill)',
+    demo: 'Set the demo clock (top bar) to "Tonight 22:30". As Maya, report a problem and tick "This is an emergency". The request is saved as Urgent with an "Out of hours" flag. With the clock on "Weekday 10:30" the emergency box does not appear and no flag is set.' },
+  { id: 'R17', feature: 'F6', type: 'FR', status: 'new',
+    label: "The system shall let the head caretaker set which caretaker is on call for each night and weekend.",
+    where: 'Head caretaker → Out-of-hours → On-call rota',
+    demo: 'Sign in as Dariusz Nowak and open Out-of-hours. Pick a caretaker for each night (16:00–07:00) and weekend day. Caretakers see their own shifts under On-call alerts.' },
+  { id: 'R18', feature: 'F6', type: 'NFR', status: 'new',
+    label: "The system shall notify the on-call caretaker within 5 minutes of an out-of-hours Urgent request being submitted.",
+    where: 'Caretaker → On-call alerts (notification time vs. 5-minute limit)',
+    demo: 'After submitting an out-of-hours emergency, sign in as the caretaker on call for that shift (see the rota). The alert shows how long after submission it was sent, against the 5-minute limit (simulated notification).' },
+  { id: 'R19', feature: 'F6', type: 'FR', status: 'new',
+    label: "The system shall pass an out-of-hours Urgent request on to the head caretaker if the on-call caretaker hasn't acknowledged it within 30 minutes.",
+    where: 'Caretaker → On-call alerts → Acknowledge; Head caretaker → Out-of-hours / Request queue escalation banner',
+    demo: 'Do not acknowledge the alert. Click "Demo: let 31 minutes pass". The alert is passed to the head caretaker, who sees a banner in the Request queue and on Out-of-hours. If the caretaker clicks "Acknowledge" first, nothing is passed on.' },
+  { id: 'R20', feature: 'F6', type: 'FR', status: 'new',
+    label: "The system shall display the expected response time to a resident who submits an out-of-hours Urgent request, and warn them to call emergency services for fire, gas, or flooding.",
+    where: 'Resident → Report a problem → confirmation screen, and the request detail',
+    demo: 'Submit an out-of-hours emergency as Maya. The confirmation screen shows the expected response time and the warning to call 112 for fire, gas or flooding (also in German for Lukas Weber).' }
 ];
 
+export const ACTIVE = TRACE.filter(r => r.status !== 'deleted');
 export const traceById = Object.fromEntries(TRACE.map(r => [r.id, r]));

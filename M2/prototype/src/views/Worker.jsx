@@ -35,7 +35,7 @@ export function MyJobs({ user, requests, outbox, onOpen, banner }) {
     <div className="card-list">{jobs.length === 0 ? <div className="panel empty-state">No jobs assigned to you.</div> : jobs.map(r => {
       const st = effectiveStatus(r, outbox), pending = outbox.some(o => o.requestId === r.id);
       return <button key={r.id} className="request-card" onClick={() => onOpen(r.id)}>
-        <div className="rc-main"><div className="rc-top"><strong>{r.id}</strong><StatusPill status={st}/><UrgencyPill urgency={r.urgency}/>{pending && <span className="pill pending"><CloudOff size={11}/>&nbsp;Not uploaded yet</span>}</div>
+        <div className="rc-main"><div className="rc-top"><strong>{r.id}</strong><StatusPill status={st}/><UrgencyPill urgency={r.urgency}/>{r.outOfHours && <span className="pill ooh">Out of hours</span>}{pending && <span className="pill pending"><CloudOff size={11}/>&nbsp;Not uploaded yet</span>}</div>
           <div className="rc-title">{r.category} · {locationText(r)}</div><small>Scheduled {r.scheduled ? fmtDate('en', r.scheduled) : '—'} · {r.description}</small></div>
       </button>;
     })}</div>
