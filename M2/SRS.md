@@ -39,7 +39,6 @@ FixMyRoom is created with the intention of covering the problems mentioned in 1.
 * F2- Allow the head caretaker to assign and schedule work for caretakers and contractors.
 * F3- Track open requests whether a problem is still a problem or whether it is in the process of being fixed.
 * F4- Closing of said requests once they are fixed and no longer a problem.
-* F5- The generating and viewing of reports for management to view and review.
 
 
 This application does not allow for allocation of rooms, collection of rent or contractor invoicing as such things are out of scope.
@@ -96,41 +95,39 @@ Issues include:
 
 1. Requests can become misplaced, may be duplicated and can also take many days to be dealt with.
 2. Students are often unaware of whether, and when, their request is being dealt with.
-3. Caretakers are provided with a daily hard copy prority list but lack an effective means of identifying which priorities need to be addressed.
+3. Caretakers are provided with a daily hard copy priority list but lack an effective means of identifying which priorities need to be addressed.
 4. It is also not simple for management to analyse how quickly maintenance is dealt with.
 
 To overcome these issues, CampusLiving would like to implement FixMyRoom so that students can more easily and effectively report, allocate and monitor requests.
 
 ### 3.2 Business Goals
 
-There are four key busines goals for this project:
+There are three key business goals for this project:
 
 | Goal ID | Business Goal | Supporting Features |
 |---|---|---|
 | BG1 | No requests are misplaced. | F1, F4 |
-| BG2 | Urgent requests are dealt with quicker than at present. | F2, F5 |
+| BG2 | Urgent requests are dealt with quicker than at present. | F2 |
 | BG3 | Students are continually aware of the status of their request. | F3, F4 |
-| BG4 | Management can analyse how quickly requests are dealt with. | F5 |
 
 ### 3.3 Relationship Between Features and Business Goals
 
 All features relate to one or more business goals:
 
-**F1 – Report a problem:** Enables students to report maintenance issues via a single method. Students can therefore more effectivly avoid misplacing requests (BG1).
+**F1 – Report a problem:** Enables students to report maintenance issues via a single method. Students can therefore more effectively avoid misplacing requests (BG1).
 
 **F2 – Assign and schedule work:** Facilitates the head caretaker to prioritise and allocate requests to the correct caretaker or external contractor. By doing this, urgent issues can be dealt with more effectively (BG2).
 
-**F3 – Track request status:** Enables students to analyse the progress of their requests. Students can therefore recognise whather their request is being addressed (BG3).
+**F3 – Track request status:** Enables students to analyse the progress of their requests. Students can therefore recognise whether their request is being addressed (BG3).
 
 **F4 – Close requests:** Offers a mechanism to finalise requests. In addition, students can re-open requests where issues have not yet been resolved. This relates to both BG1 and BG3.
 
-**F5 – Management reports:** Offers data to enable management to analyse maintenance provision and speed of request resolution. This relates to BG4 and also enables management to analyse whether urgent issues are being resolved more effectively (BG2).
 
 ### 3.4 Case Facts and Assumptions
 
 The present reporting procedure, along with the aforementioned issues and business goals, are all directly sourced from the FixMyRoom case study.
 
-Whilst the above background information ha established, there are stillsome areas relating to the functionality of the system that need to be further determined. For example, the criteria by which requests will be prioritised, the required timescale for dealing with different types of request, the languages that will be supported, the type of equipment that can be used to access the system, student authentication and the method by which external contractors will both undertake and report back on work.
+Whilst the above background information has established, there are still some areas relating to the functionality of the system that need to be further determined. For example, the criteria by which requests will be prioritised, the required timescale for dealing with different types of request, the languages that will be supported, the type of equipment that can be used to access the system, student authentication and the method by which external contractors will both undertake and report back on work.
 
 These aspects are currently assumed as detailed in Section 4.3 (A1 to A8). They should continue to be treated as assumptions until this information can be verified with the appropriate stakeholders.
 
@@ -141,14 +138,13 @@ These aspects are currently assumed as detailed in Section 4.3 (A1 to A8). They 
 * F-2 Allow the head caretaker to assign and schedule work for caretakers and contractors.
 * F-3 Track open requests whether a problem is still a problem or whether it is in the process of being fixed.
 * F-4 Closing of said requests once they are fixed and no longer a problem.
-* F-5 The generating and viewing of reports for management to view and review.
 
 ### 4.2 Out of scope
 * OS-1 The management of rent be it payment or otherwise
 * OS-2 The allocation of rooms to residents
 * OS-3 The purchasing of spare parts for maintenance
 * OS-4 Invoicing and billing of contractors
-
+* OS-5 Management Reports (F5)
 ### 4.3 Assumptions and dependencies
 | ID | Assumption | Source | Validated? |
 |---|---|---|---|
@@ -180,7 +176,6 @@ These aspects are currently assumed as detailed in Section 4.3 (A1 to A8). They 
 | F2 | Assign and schedule work | The head caretaker sets how urgent each request is and hands it to a caretaker or contractor with a date, so the most urgent problems get handled first. | High: right now caretakers just get a printed list every morning with no priorities, which slows down urgent repairs. | Scope Hints (Assigning and scheduling work) + Problem bullet 3 + BG2 |
 | F3 | Track request status | Residents can check what's happening with their request whenever they want, without having to chase the housing office. | High: residents currently have no idea whether anyone is working on their request, and BG3 says they should always know. | Scope Hints (Tracking request status) + Problem bullet 2 + BG3 |
 | F4 | Close requests | A request is only finished once the work is written up as done and the resident has had a chance to say it isn't fixed. | Medium: important so requests don't vanish half-done, but it builds on F1–F3 being in place first. | Scope Hints (Closing requests) + BG1 + BG3 |
-| F5 | Management reports | Ms. Kraus and the management board can see how quickly requests are actually being dealt with. | Medium: needed for BG4, but it depends on F1–F4 collecting data first, and residents don't use it day to day. | Scope Hints (Reports for management) + Problem bullet 4 + BG4 |
 | F6 | Handle out-of-hours emergencies | Residents can report an urgent problem at night or at the weekend and know someone on call will get it, instead of it sitting until the next working day. | High: right now nobody picks up urgent problems outside the caretakers' working hours, so things like leaks get worse overnight (BG2). | First Question 2 + Problem bullet 1 + BG2 |
 
 ### 5.2 Requirement catalogue
@@ -359,70 +354,37 @@ All 15 traces were checked against the current prototype and requirement catalog
 
 ## 8. Constraints
 
-
-
 There are a number of constraints that need to be addressed when developing and using the FixMyRoom system. These include:
-
-
 
 ### 8.1 Constraints
 
-
-
 Basements and plant rooms
-
-
 
 Caretakers can carry out duties in basements and plant rooms. These locations may not always have good access to a network. Consequently, the FixMyRoom system should enable caretakers to log updates whilst without network access. The updates can then be synchronised with the system having re-established access to a network.
 
-
-
 Related requirement/s: R06
-
-
 
 Type of requirement: NFR
 
-
-
 Personal data
-
-
 
 The FixMyRoom system will hold people’s personal data. This data must be appropriately secured and not unnecessarily included within management reporting information. Further, the system needs to comply with data storage policies.
 
-
-
 Related requirement/s:
-
-
 
 R12 (C) - Residents’ names and contact information is anonymised 12 months following closure of a request.
 
-
-
 R15 (C) - Residents’ names, contact information and room number are not included in management reporting.
-
-
 
 Budget
 
-
-
 As the project is subject to a restricted budget, which must be endorsed by the CampusLiving management board, the development of FixMyRoom must consider the funds available. Features should then be listed and ordered in relation to their significance and relevance to stakeholders.
-
-
 
 Related stakeholder: CampusLiving management board.
 
-
-
 Consideration: Features and development expenditure should be reviewed so as to fit within the established budget.
 
-
-
 ### 8.2 Summary of constraint and requirements
-
 
 | Constraint | Related requirement | Type |
 |---|---|---|
@@ -430,7 +392,6 @@ Consideration: Features and development expenditure should be reviewed so as to 
 | Secure handling of residents’ personal data | R12 | C |
 | Residents’ personal data not included in management reporting | R15 | C |
 | Restricted project budget | No relevant requirement at present | Project constraint |
-
 
 These constraints should be addressed to ensure that the FixMyRoom system can be used in locations where caretakers operate, that it securely handles residents’ personal data and that the project is delivered within budgetary limits.
 
@@ -476,8 +437,8 @@ There are no appendices for Milestone 1.
 ## Pre-submission count and quality check
 
 - [x] Official Week 7 template headings and required sections have been followed.
-- [x] Exactly five features are present: F1–F5.
-- [x] Exactly fifteen requirements are present: R01–R15.
+- [x]Exactly five features are present: F1–F4 and F6.
+- [x] Exactly seventeen active requirements are present: R01–R12 and R16–R20.
 - [x] Every requirement has one unique ID, one classification (FR/NFR/C), and one feature assignment.
 - [x] Every requirement traces to evidence in the assigned case description or a recorded stakeholder decision.
 - [x] Every requirement traces to a real prototype screen/interaction/simulation.
