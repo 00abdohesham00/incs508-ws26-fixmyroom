@@ -123,6 +123,8 @@ All features relate to one or more business goals:
 
 **F4 – Close requests:** Offers a mechanism to finalise requests. In addition, students can re-open requests where issues have not yet been resolved. This relates to both BG1 and BG3.
 
+**F6 – Handle out-of-hours emergencies:** Enables residents to report urgent problems at night or at the weekend, which are then passed on to the on-call caretaker. Urgent issues therefore no longer have to wait until the next working day to be dealt with (BG2).
+
 
 ### 3.4 Case Facts and Assumptions
 
