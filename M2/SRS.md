@@ -296,7 +296,8 @@ The reasons below are based on the problems and business goals described in the 
 | F2 — Assign and schedule work | The head caretaker needs to decide which requests come first and give each one to a caretaker or contractor with a date. | High priority: caretakers currently work from a printed list with no priorities, so urgent problems wait too long (BG2). |
 | F3 — Track request status | Residents need to see whether their request was received and what has happened to it since. | High priority: residents currently have no idea whether anyone is working on their request (BG3). |
 | F4 — Close requests | Caretakers and contractors need to record that a job is done. Residents need a short chance to say the problem is not fixed. | Medium priority: it makes sure requests are only closed when the work is really finished, but it builds on F1–F3 (BG1, BG3). |
-| F5 — Management reports | Housing staff and management need reports that show how well maintenance requests are handled. | Medium priority: the reports support the project’s goals, but depend on information collected through F1–F4. |
+[deleted]| F5 — Management reports | Housing staff and management need reports that show how well maintenance requests are handled. | Medium priority: the reports support the project’s goals, but depend on information collected through F1–F4. |
+|  F6 — Handle out-of-hours emergencies |Residents can report an urgent problem at night or on the weekend and know someone on call will receive it instead of it waiting until the next working day. | High priority: Urgent issues such as leaks can worsen overnight when nobody picks them up outside the caretakers’ working hours. BG2. |
 
 ### 6.2 Requirement rationale
 
@@ -314,9 +315,14 @@ The reasons below are based on the problems and business goals described in the 
 | R10 | Caretakers and contractors need to write down what they did before they close a job. | High priority: the note shows what was done and gives residents something to check before the request is closed (BG1, BG3). |
 | R11 | Residents need to report a repair that did not solve the problem. | Medium priority: residents can reopen a request within seven days. This time limit still needs confirmation. |
 | R12 | Residents and housing staff need personal details removed after the agreed retention period. | High priority: this helps protect personal information. The proposed 12-month period still needs confirmation. |
-| R13 | Management needs a monthly report showing how often requests are resolved within the target time for each urgency level. | High priority: the report helps management review maintenance performance. The targets still need confirmation. |
-| R14 | Management needs reports that work with a year’s worth of requests. | Low priority: the prototype checks whether a report can be created within ten seconds. This is a test using sample data. |
-| R15 | Residents need their personal details kept out of management reports. | High priority: reports should not include residents’ names, contact details, or room numbers. |
+[deleted]| R13 | Management needs a monthly report showing how often requests are resolved within the target time for each urgency level. | High priority: the report helps management review maintenance performance. The targets still need confirmation. |
+[deleted]| R14 | Management needs reports that work with a year’s worth of requests. | Low priority: the prototype checks whether a report can be created within ten seconds. This is a test using sample data. |
+[deleted]| R15 | Residents need their personal details kept out of management reports. | High priority: reports should not include residents’ names, contact details, or room numbers. |
+R16 — High: The on-call caretaker needs urgent after-hours requests flagged so they can be identified and acted on promptly. This supports BG2 by preventing urgent problems from sitting unnoticed until the next working day.
+R17 — High: The property manager needs to set the rota so the system knows which named person is responsible during each period. Named coverage makes responsibility clear and ensures each alert has someone to reach.
+R18 — High: The on-call caretaker needs the alert within five minutes. A quick alert helps limit damage or danger from a problem such as a leak worsening while it goes unanswered.
+R19 — Medium: The supervisor or property manager needs to know if the on-call person has not acknowledged the request within 30 minutes. Escalation makes a missed alert visible and gives someone else a chance to follow up.
+R20 — Medium: The resident needs clear guidance on how to report an urgent after-hours problem and what to do while waiting for a response. That guidance helps them provide the information needed and take appropriate next steps.
 
 ### 6.3 PDRE review record
 
@@ -325,13 +331,12 @@ This is the team’s first review of the requirements using the Week 8 principle
 | Check | Draft review | Status |
 |---|---|---|
 | SOLID principles | Each requirement describes one main system responsibility. The rules about who can set urgency, assign work, and mark work as resolved are stated in R04, R05, and R10. The team should confirm how SOLID applies to requirements. | Team review pending |
-| KISS: clear and easy to understand | The requirements name the people involved and describe the expected result or limit. R13 depends on the unconfirmed targets in A2; R11 and R12 depend on A7 and A8. | Team review pending |
-| DRY: avoid repetition | R12 covers removing personal details after a set time. R15 covers leaving personal details out of reports. R07 covers status history, while R08 covers notifications. | Team review pending |
-| YAGNI: include only needed features | F1–F5 stay within the case-study scope. Rent, room allocation, spare-parts purchasing, and contractor invoicing are outside the project. Assumptions are not treated as approved requirements. | Team review pending |
+| KISS: clear and easy to understand | The requirements name the people involved and describe the expected result or limit. R16–R20 cover after-hours reporting, named rota coverage, alerts, escalation, and resident guidance. R20’s response-time target comes from A2, which remains unconfirmed and pending validation. | Team review pending |
+| DRY: avoid repetition | R18 covers the initial alert within five minutes. R19 covers escalation if there is no acknowledgement after 30 minutes. These requirements address different steps in the same process; the team should confirm their responsibilities remain distinct. | Team review pending |
+| YAGNI: include only needed features | F1–F4 and F6 stay within the case-study scope. Rent, room allocation, spare-parts purchasing, and contractor invoicing are outside the project. Assumptions are not treated as approved requirements. | Team review pending |
 | Necessary and feasible | Each requirement supports a stated need or constraint. The prototype shows the intended interactions. Features such as real login, email, offline syncing, and production data handling would still need to be built. | Team review pending |
-| Verifiable and testable | The catalogue links R01–R15 to prototype demonstrations. R06, R08, and R14 have timing targets. R12 and R15 include checks for personal information. | Prototype checks done; team review pending |
+| Verifiable and testable | The catalogue covers 17 active requirements: R01–R12 and R16–R20. R06 and R08 have timing targets; R18 requires an alert within five minutes, and R19 requires escalation after thirty minutes without acknowledgement. R12 includes a personal-data check. | Prototype checks done; team review pending |
 | Stakeholder validation | A1–A8 still need confirmation, and OQ-01–OQ-04 remain open. The draft does not claim stakeholder approval. | Not completed |
-
 ## 7. Prototype traceability
 
 The prototype is for discussion and demonstration. Login, email delivery, network problems, request history, and performance results are simulated or limited to the browser. They do not show how a live system would work. The traces below link each requirement to a place in the prototype; the requirement wording and categories are the same as in §5.2.
@@ -349,13 +354,17 @@ The prototype is for discussion and demonstration. Login, email delivery, networ
 | R09 | Resident → Language switch: Choose English or German and check the translated labels and statuses. Future simulated emails use the selected language. |
 | R10 | Caretaker → My jobs → Job detail: The Mark resolved action is unavailable until a completion note is entered. |
 | R11 | Resident → My requests → FMR-1004: The request was resolved within the past seven days, so the reopen control is available. FMR-1005 is outside the period and closes automatically. |
-| R12 | Management → Reports → Data retention: FMR-0870 shows the resident’s name and email removed. After anonymization, the status history shows the actor as “Resident.” |
-| R13 | Management → Reports: Choose a month and view the percentage of requests resolved within the target time for each urgency level. The targets come from A2. |
-| R14 | Management → Reports: Check the displayed report generation time. Run the stress check using twelve months of generated sample records and compare the result with the ten-second target. |
-| R15 | Management → Reports: Review the urgency and building summaries, then export the CSV. Check that it contains no names, contact details, or room numbers. |
+| R12 | Data retention → Reports → Data retention: FMR-0870 shows the resident’s name and email removed. After anonymization, the status history shows the actor as “Resident.” |
+[deleted]| R13 | Management → Reports: Choose a month and view the percentage of requests resolved within the target time for each urgency level. The targets come from A2. |
+[deleted]| R14 | Management → Reports: Check the displayed report generation time. Run the stress check using twelve months of generated sample records and compare the result with the ten-second target. |
+[deleted]| R15 | Management → Reports: Review the urgency and building summaries, then export the CSV. Check that it contains no names, contact details, or room numbers. |
 
 All 15 traces were checked against the current prototype and requirement catalogue. The prototype’s Traceability page also shows the feature links and tags.
-
+- R16:Set the demo clock to Tonight 22:30 → as a resident, tick This is an emergency and submit the report → it appears in the head caretaker’s queue as Urgent + Out of hours.
+R17: Open Out-of-hours as the head caretaker → assign a caretaker to each night shift and weekend day → the rota shows who is covering each shift.
+- R18: Open the request’s alert in Out-of-hours → check the notification time against the five-minute limit.
+- R19: Open On-call alerts as the on-call caretaker → acknowledge the request, or use “Demo: let 31 minutes pass” → if it isn’t acknowledged, it goes to the head caretaker’s queue with a banner.
+- R20:Submit an after-hours emergency report as a resident → check the confirmation → it shows the expected response time (about 60 minutes; A2 still needs confirmation) and the 112 warning.
 ## 8. Constraints
 
 There are a number of constraints that need to be addressed when developing and using the FixMyRoom system. These include:
@@ -421,13 +430,12 @@ None of the items below has been decided by a stakeholder yet; they are still as
 
 | Risk | What could happen | Follow-up |
 |---|---|---|
-| A1–A2 are not confirmed. | Requests could be given the wrong urgency, and management reports could use targets that have not been agreed. | Confirm urgency rules with Mr. Nowak and response-time targets with Ms. Kraus. |
-| A4 and A6 are not confirmed, and the prototype uses simulated user roles. | A live system could give residents or contractors access to requests they should not see. | Agree on account setup and role permissions with Ms. Vogel and Mr. Nowak, then test access controls before using real resident data. |
-| A5 is not confirmed, and offline syncing is only simulated. | Updates could be delayed, duplicated, or conflict when a device reconnects. | Confirm device and connectivity needs with Mr. Nowak, then test syncing and conflict handling in the real system. |
-| A8 is not confirmed. | Personal details could be kept for the wrong length of time or appear in reports. | Confirm the retention period with Ms. Vogel, then check data removal and report exports before launch. |
-| There is no decision about urgent requests outside working hours (OQ-02). | An urgent request could go without an assigned person when staff are unavailable. | Agree on an escalation process with Mr. Nowak before the system is used. |
-| Expected request volume is unknown (OQ-04). The R14 check uses sample data. | Reports may take longer to create with real data. | Ask Ms. Kraus for an estimate and test with a realistic amount of data. |
-| Room-entry rules and repair payment responsibility are undecided (OQ-01 and OQ-03). | Residents and staff could disagree about access, consent, or costs. | Confirm room-entry rules with Mr. Mensah and Mr. Nowak, and payment responsibility with Ms. Vogel, before adding these areas to the system. |
+| A1–A2 are not confirmed. | Urgent requests could be flagged using rules that have not been agreed, and residents could be given an unconfirmed response-time target. | Confirm urgency rules with Mr. Nowak and the response-time target with Ms. Kraus. |
+| A4 and A6 are not confirmed, and the prototype uses simulated user roles. | Residents, caretakers, or contractors could see or change requests they should not have access to. | Agree on account setup and role permissions with Ms. Vogel and Mr. Nowak, then test access controls before using real resident data. |
+| A5 is not confirmed, and offline syncing is only simulated. | Updates could be delayed, duplicated, or conflict when a device reconnects. | Confirm device and connectivity needs with Mr. Nowak, then test syncing and conflict handling. |
+| A8 is not confirmed. | Personal details could be kept for too long or removed before the agreed retention period. | Confirm the retention period with Ms. Vogel, then check data removal and report handling. |
+| OQ-02: F6 covers urgent after-hours requests, but rota coverage and escalation arrangements are undecided. | A shift could have no clear on-call person, or an unanswered request might not reach someone who can act. | Confirm shift coverage and who handles escalation with Mr. Nowak. |
+| OQ-01 and OQ-03 remain undecided. | Residents and staff could disagree about room access, consent, or who pays for repairs. | Confirm room-entry rules with Mr. Mensah and Mr. Nowak, and repair-payment responsibility with Ms. Vogel, before adding these areas to the system. |
 
 ## 10. Appendices
 
