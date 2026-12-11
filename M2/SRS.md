@@ -242,7 +242,7 @@ R11 (FR, F4): The system shall let the resident reopen a Resolved request within
 R12 (C, F4): The system shall anonymise the resident's name and contact details on a request 12 months after the request is Closed.
 - Priority: High
 - Case-study trace: Known Constraint: the system stores personal data about residents
-- Prototype trace: Management → Reports → Data retention table
+- Prototype trace: Management → Data retention
 
 [deleted] R13 (FR, F5): The system shall produce a monthly report showing, for each urgency level, the percentage of requests resolved within the response-time target in A2.
 - Priority: High
@@ -376,7 +376,7 @@ The FixMyRoom system will hold people’s personal data. This data must be appro
 
 Related requirement/s:
 
-R12 (C) - Residents’ names and contact information is anonymised 12 months following closure of a request.
+- R12 (C) - Residents’ names and contact information is anonymised 12 months following closure of a request.
 
 Budget
 
