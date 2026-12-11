@@ -51,7 +51,7 @@ export function HeadDetail({ req, onClose, onUrgency, onAssign }) {
     <div className="detail-tags"><StatusPill status={req.status}/><UrgencyPill urgency={req.urgency}/></div>
     <div className="detail-description"><strong>Issue description</strong><p>{req.description}</p><small>Reported by {req.residentName}{req.anonymised ? ' (personal data removed after 12 months)' : ''}</small></div>
 
-    <div className="section-block"><h4>Urgency <ReqTag ids={['R04']}/></h4>
+    <div className="section-block"><h4>Urgency <ReqTag ids={req.urgency === 'Urgent' ? ['R04', 'R16'] : ['R04']}/></h4>
       <div className="segmented">{URGENCIES.map(u => <button key={u} type="button" disabled={!editable} className={req.urgency === u ? `on ${u.toLowerCase()}` : ''} onClick={() => onUrgency(req.id, u)}>{u}</button>)}</div>
       <p className="muted small"><Lock size={12}/> Only the head caretaker can set urgency. Residents and caretakers see it read-only.</p></div>
 

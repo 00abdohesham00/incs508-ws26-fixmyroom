@@ -111,3 +111,7 @@ body.hide-req-tags .req-tags{display:none}
 .access-response .modal-actions{gap:7px}
 .access-response .primary-btn,.access-response .secondary-btn{display:inline-flex;align-items:center;gap:5px}
 @media(max-width:700px){.access-card{padding:11px}.access-response .modal-actions{justify-content:flex-start}}
+
+
+/* Out-of-hours support */
+.emergency-guidance{margin:18px 0;padding:16px 18px;border:1px solid #f0c98d;border-radius:12px;background:#fff8e9;color:#6e4a16}.emergency-guidance strong{display:flex;align-items:center;gap:8px}.emergency-guidance p{margin:8px 0 0;line-height:1.55}.emergency-alert{border:1px solid #f0c98d;background:#fff8e9;border-radius:12px;padding:16px;margin:12px 0}.emergency-alert.escalated{border-color:#e49a95;background:#fff1f0}.emergency-alert .rc-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.emergency-alert .emergency-meta{margin-top:8px;color:#65716b;font-size:13px}.rota-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}.emergency-status{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#9a5d13}.emergency-status.acknowledged{color:#176b52}@media(max-width:640px){.rota-grid{grid-template-columns:1fr}}

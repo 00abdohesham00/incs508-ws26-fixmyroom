@@ -1,6 +1,6 @@
 # FixMyRoom — Milestone 2 Prototype
 
-This folder is the Milestone 2 working copy of the Milestone 1 React + Vite prototype. It is intentionally kept separate from `M1/prototype/`, so the Itr1 deliverable remains unchanged.
+This is the M2 working copy of the FixMyRoom React + Vite prototype. It is kept separate from `M1/prototype/` so the Itr1 deliverable remains unchanged.
 
 ## Run locally
 
@@ -11,25 +11,22 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite (normally http://localhost:5173). Verify the production bundle with:
+Open the local URL printed by Vite (normally http://localhost:5173). Use the demo account selector to switch between resident, head caretaker, caretaker / contractor, and management.
 
-```bash
-npm run build
-npm run preview
-```
+## M2 feature
 
-## Current baseline
+The prototype follows the current M2 feature catalogue and demonstrates F6, out-of-hours emergency handling:
 
-The working copy carries forward the M1 demonstration of resident reporting, caretaker assignment and scheduling, request status tracking, request closure, management reports, and the M1 R01–R15 traceability screen. It also contains a proposed F6 prototype: Room Access & Appointment Coordination. This concept is based on M1 open question OQ-01 (room-entry permission).
+- The head caretaker sets the weekday-night and weekend on-call rota.
+- When a request submitted outside the demo working hours is marked Urgent, the prototype flags it and shows an alert to the on-call caretaker.
+- The caretaker can acknowledge the alert. The head caretaker view marks an unacknowledged alert as escalated after 30 minutes.
+- Residents see the urgent 24-hour response target and emergency-services guidance for fire, gas, or flooding.
+- R01–R20 appear on the traceability page and on the related interface controls.
 
-**Milestone 2 alignment is not complete yet.** The M2 prototype must be reconciled against the team's independently authored M2 SRS before submission. In particular:
-- Implement F6 and every [new] requirement.
-- Reflect every [modified] requirement.
-- Remove the feature and behavior corresponding to all [deleted] requirements.
-- Update the traceability screen and requirement badges to match the final student-authored M2 SRS.
+The demo assumes weekday working hours are 08:00–17:00 until the client confirms the actual schedule. Alert delivery, escalation, account roles, and data storage are simulated in the browser; no real notification is sent. The prototype is not a production service.
 
-The AI-use rules prohibit AI from writing or editing the SRS, including choosing change tags. The team must supply and author the final `M2/SRS.md` itself. Do not treat this baseline copy as a completed M2 implementation.
+The team must author and verify the SRS itself. AI must not write or edit the SRS, including its change tags. Update this prototype only after checking the team's final SRS and keep its feature names, requirement details, and traces in sync.
 
-## Demo roles
+## Production checks
 
-Use the demo account selector in the sidebar to switch between Resident, Head caretaker, Caretaker / contractor, and Management. All data, authentication, e-mail delivery, and offline synchronization are simulated in the browser; this is a requirements prototype, not a production service.
+Use `npm run build` to create the production bundle and `npm run preview` to inspect it.

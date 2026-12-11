@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AlertCircle, CheckCircle2, ChevronRight, FilePlus2, Info, RotateCcw } from 'lucide-react';
 import { CATEGORIES, DAY, DESCRIPTION_MAX, REOPEN_DAYS, SHARED_AREAS, isOpen } from '../data.js';
+import { isOutOfHours } from '../emergency.js';
 import { t, categoryLabel, fmt, fmtDate } from '../i18n.js';
 import { Field, Modal, StatusPill, Timeline, EmailList } from '../ui.jsx';
 import ReqTag from '../ReqTag.jsx';
@@ -42,6 +43,7 @@ export function ReportForm({ user, lang, requests, onSubmit, onDone, onOpen }) {
   if (created) return <section className="narrow">
     <div className="panel confirm-panel"><CheckCircle2 size={40}/><h1>{t(lang, 'confirmTitle')} <ReqTag ids={['R02']}/></h1>
       <p>{t(lang, 'confirmText')}</p><div className="ref-number">{created}</div><p className="muted">{t(lang, 'confirmHint')}</p>
+      {isOutOfHours() && <div className="emergency-guidance"><strong>Out-of-hours guidance <ReqTag ids={['R20']}/></strong><p>Urgent requests have a 24-hour response target (A2). The head caretaker confirms the urgency. For fire, gas, or flooding, call emergency services now.</p></div>}
       <div className="modal-actions center"><button className="secondary-btn" onClick={onDone}>{t(lang, 'backToList')}</button><button className="primary-btn" onClick={() => { onOpen(created); }}>{t(lang, 'viewRequest')}</button></div></div>
   </section>;
 
@@ -85,6 +87,7 @@ export function ResidentDetail({ req, lang, onClose, onReopen, onConfirm }) {
     <div className="detail-description"><strong>{t(lang, 'description')}</strong><p>{req.description}</p></div>
     {req.completionNote && req.status !== 'reopened' && <div className="detail-description"><strong>{t(lang, 'completion')}</strong><p>{req.completionNote}</p></div>}
 
+    {req.outOfHours && <div className="emergency-guidance"><strong>Out-of-hours urgent request <ReqTag ids={['R20']}/></strong><p>Expected response within 24 hours of submission (A2). For fire, gas, or flooding, call emergency services now.</p></div>}
     {req.status === 'resolved' && <div className="reopen-box"><div className="dup-head"><RotateCcw size={16}/><strong>{t(lang, 'reopenUntil')} {fmt(lang, deadline.toISOString())}</strong><ReqTag ids={['R11']}/></div>
       {canReopen && <><Field label={t(lang, 'reopenReason')}><textarea rows="2" value={reason} placeholder={t(lang, 'reopenPh')} onChange={e => setReason(e.target.value)}/></Field>
         <div className="modal-actions"><button className="secondary-btn" onClick={() => onConfirm(req.id)}><CheckCircle2 size={15}/> {t(lang, 'confirmFixed')}</button>

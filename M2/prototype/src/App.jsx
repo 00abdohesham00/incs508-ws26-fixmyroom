@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { BarChart3, CalendarDays, CalendarClock, ClipboardList, FilePlus2, Inbox, Languages, Menu, RotateCcw, Tag, Wrench, X } from 'lucide-react';
+import { BarChart3, BellRing, CalendarDays, CalendarClock, ClipboardList, FilePlus2, Inbox, Languages, Menu, RotateCcw, Tag, Wrench, X } from 'lucide-react';
 import { ROLE_LABEL, USERS, applyStatus, loadState, resetState, runSystemJobs, saveState, userById } from './data.js';
 import { LANGS, t } from './i18n.js';
 import { MyRequests, ReportForm, ResidentDetail } from './views/Resident.jsx';
@@ -7,13 +7,14 @@ import { HeadDetail, RequestQueue } from './views/HeadCaretaker.jsx';
 import { MyJobs, NetworkBanner, WorkerDetail } from './views/Worker.jsx';
 import { Reports } from './views/Management.jsx';
 import Traceability from './views/Traceability.jsx';
-import RoomAccess from './views/RoomAccess.jsx';
+import EmergencySupport from './views/EmergencySupport.jsx';
+import { isOutOfHours, loadRota, onCallFor, saveRota } from './emergency.js';
 
 const PAGES = {
-  resident: [{ key: 'mine', icon: Inbox, label: l => t(l, 'myRequests') }, { key: 'report', icon: FilePlus2, label: l => t(l, 'report') }, { key: 'access', icon: CalendarClock, label: () => 'Room access' }],
-  head: [{ key: 'queue', icon: ClipboardList, label: () => 'Request queue' }, { key: 'access', icon: CalendarClock, label: () => 'Room access' }],
-  worker: [{ key: 'jobs', icon: Wrench, label: () => 'My jobs' }, { key: 'access', icon: CalendarClock, label: () => 'Room visits' }],
-  management: [{ key: 'reports', icon: BarChart3, label: () => 'Reports' }, { key: 'access', icon: CalendarClock, label: () => 'Room visits' }]
+  resident: [{ key: 'mine', icon: Inbox, label: l => t(l, 'myRequests') }, { key: 'report', icon: FilePlus2, label: l => t(l, 'report') }, { key: 'emergency', icon: BellRing, label: () => 'Emergency support' }],
+  head: [{ key: 'queue', icon: ClipboardList, label: () => 'Request queue' }, { key: 'emergency', icon: BellRing, label: () => 'Emergency support' }],
+  worker: [{ key: 'jobs', icon: Wrench, label: () => 'My jobs' }, { key: 'emergency', icon: BellRing, label: () => 'Emergency support' }],
+  management: [{ key: 'reports', icon: BarChart3, label: () => 'Reports' }, { key: 'emergency', icon: BellRing, label: () => 'Emergency support' }]
 };
 const TRACE_PAGE = { key: 'trace', icon: Tag, label: () => 'Traceability' };
 
@@ -27,6 +28,7 @@ function withJobs(s) {
 
 export default function App() {
   const [state, setState] = useState(() => withJobs(loadState()));
+  const [rota, setRota] = useState(() => loadRota());
   const [userId, setUserId] = useState(() => userById(storedGet('fixmyroom-user', 'u-maya')) ? storedGet('fixmyroom-user', 'u-maya') : 'u-maya');
   const user = userById(userId);
   const [page, setPage] = useState(PAGES[user.role][0].key);
@@ -43,6 +45,7 @@ export default function App() {
   const langOf = id => state.langs[id] || 'en';
 
   useEffect(() => { saveState(state); }, [state]);
+  useEffect(() => { saveRota(rota); }, [rota]);
   useEffect(() => { document.body.classList.toggle('hide-req-tags', !showTags); storedSet('fixmyroom-show-tags', String(showTags)); }, [showTags]);
   useEffect(() => { const i = setInterval(() => setState(withJobs), 60e3); return () => clearInterval(i); }, []);
   useEffect(() => { const on = () => setBrowserOnline(true), off = () => setBrowserOnline(false);
@@ -94,7 +97,25 @@ export default function App() {
     setState(s => ({ ...s, nextId: s.nextId + 1, requests: [req, ...s.requests] }));
     return id;
   }
-  const setUrgency = (id, urgency) => { if (user.role !== 'head') return; update(id, r => ({ ...r, urgency })); setToast(`${id}: urgency set to ${urgency}`); };
+  const setUrgency = (id, urgency) => {
+    if (user.role !== 'head') return;
+    const request = state.requests.find(r => r.id === id);
+    const outOfHours = urgency === 'Urgent' && request && isOutOfHours(new Date(request.createdAt));
+    const notifiedTo = outOfHours ? onCallFor(rota, new Date(request.createdAt)) : null;
+    update(id, r => ({
+      ...r,
+      urgency,
+      outOfHours: Boolean(outOfHours),
+      outOfHoursAt: outOfHours ? (r.outOfHoursAt || r.createdAt) : null,
+      outOfHoursNotifiedTo: notifiedTo,
+      outOfHoursNotifiedAt: outOfHours ? (r.outOfHoursNotifiedAt || new Date().toISOString()) : null,
+      outOfHoursAcknowledgedAt: outOfHours ? r.outOfHoursAcknowledgedAt || null : null,
+      outOfHoursEscalatedAt: outOfHours ? r.outOfHoursEscalatedAt || null : null
+    }));
+    setToast(outOfHours ? 'Urgent out-of-hours alert sent to the on-call caretaker' : `${id}: urgency set to ${urgency}`);
+  };
+  const acknowledgeEmergency = id => update(id, r => ({ ...r, outOfHoursAcknowledgedAt: r.outOfHoursAcknowledgedAt || new Date().toISOString() }));
+  const escalateEmergency = id => update(id, r => ({ ...r, outOfHoursEscalatedAt: r.outOfHoursEscalatedAt || new Date().toISOString() }));
   function assign(id, assignee, scheduled) {
     if (user.role !== 'head') return;
     update(id, r => {
@@ -145,7 +166,7 @@ export default function App() {
       <header className="topbar"><button className="mobile-menu" onClick={() => setMobileNav(true)}><Menu/></button><div className="breadcrumb">{ROLE_LABEL[user.role]} <span>/</span> <strong>{current.label(lang)}</strong></div>
         <div className="top-actions">
           {user.role === 'resident' && <div className="lang-switch" title="R09"><Languages size={15}/>{Object.entries(LANGS).map(([k, v]) => <button key={k} className={lang === k ? 'on' : ''} onClick={() => setLang(k)}>{v}</button>)}</div>}
-          <button className={`tag-toggle ${showTags ? 'on' : ''}`} onClick={() => setShowTags(v => !v)} title="Show or hide R01–R15 badges in the interface"><Tag size={14}/> Requirement tags: {showTags ? 'on' : 'off'}</button>
+          <button className={`tag-toggle ${showTags ? 'on' : ''}`} onClick={() => setShowTags(v => !v)} title="Show or hide R01–R20 badges in the interface"><Tag size={14}/> Requirement tags: {showTags ? 'on' : 'off'}</button>
           <span className="date-label"><CalendarDays size={15}/> {new Date().toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</span>
         </div></header>
       <div className="content">
@@ -155,7 +176,7 @@ export default function App() {
         {current.key === 'jobs' && <MyJobs user={user} requests={state.requests} outbox={state.outbox} onOpen={setOpenId}
           banner={<NetworkBanner online={online} simOffline={simOffline} setSimOffline={setSimOffline} outbox={state.outbox} lastSync={lastSync}/>}/>}
         {current.key === 'reports' && <Reports requests={state.requests} onRetention={runRetention}/>}
-        {current.key === 'access' && <RoomAccess user={user} onToast={setToast}/>}
+        {current.key === 'emergency' && <EmergencySupport user={user} requests={state.requests} rota={rota} onRotaChange={setRota} onAcknowledge={acknowledgeEmergency} onEscalate={escalateEmergency}/>}
         {current.key === 'trace' && <Traceability/>}
       </div>
       <footer>FixMyRoom prototype <span>•</span> Illustrative data, simulated login and e-mail – not a live maintenance service</footer>

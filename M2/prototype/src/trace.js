@@ -1,6 +1,6 @@
 // Requirement → prototype traceability data.
 //
-// `label`, `type`, `feature` and the feature names are copied verbatim from M1/SRS.md.
+// `label`, `type`, `feature` and the feature names follow the team-authored M2/SRS.md.
 // `where` and `demo` describe the prototype. If the SRS changes, update this file to match.
 // UI elements that demonstrate a requirement carry <ReqTag ids={['R01']} /> (see src/ReqTag.jsx).
 
@@ -9,7 +9,8 @@ export const FEATURES = [
   { id: 'F2', name: 'Assign and schedule work' },
   { id: 'F3', name: 'Track request status' },
   { id: 'F4', name: 'Close requests' },
-  { id: 'F5', name: 'Management reports' }
+  { id: 'F5', name: 'Management reports' },
+  { id: 'F6', name: 'Handle out-of-hours emergencies' }
 ];
 
 export const TRACE = [
@@ -72,7 +73,27 @@ export const TRACE = [
   { id: 'R15', feature: 'F5', type: 'C',
     label: 'The system shall leave resident names, contact details and room numbers out of all management reports.',
     where: 'Management → report table, per-building table and CSV export',
-    demo: 'As Sabine, inspect the report and click "Export CSV": only urgency, building and counts appear – no names, e-mails or room numbers, although the source data contains them.' }
+    demo: 'As Sabine, inspect the report and click "Export CSV": only urgency, building and counts appear – no names, e-mails or room numbers, although the source data contains them.' },
+  { id: 'R16', feature: 'F6', type: 'FR',
+    label: 'The system shall automatically flag an Urgent request as out-of-hours when it comes in outside the caretakers\' scheduled working hours.',
+    where: 'Head caretaker → Request queue → Request detail → Urgency',
+    demo: 'Submit a request outside the weekday 08:00–17:00 demo hours, then set it to Urgent as Dariusz. The request receives an out-of-hours flag and the selected on-call shift.' },
+  { id: 'R17', feature: 'F6', type: 'FR',
+    label: 'The system shall let the head caretaker set which caretaker is on call for each night and weekend.',
+    where: 'Head caretaker → Emergency support → On-call rota',
+    demo: 'As Dariusz, choose a caretaker for weekday nights and a caretaker for weekends. The rota is saved in this browser.' },
+  { id: 'R18', feature: 'F6', type: 'NFR',
+    label: 'The system shall notify the on-call caretaker within 5 minutes of an out-of-hours Urgent request being submitted.',
+    where: 'Caretaker → Emergency support → urgent alert banner',
+    demo: 'As the caretaker selected for the request\'s rota shift, open Emergency support and see the simulated alert with its sent time. No real notification is sent.' },
+  { id: 'R19', feature: 'F6', type: 'FR',
+    label: 'The system shall pass an out-of-hours Urgent request on to the head caretaker if the on-call caretaker hasn\'t acknowledged it within 30 minutes.',
+    where: 'Head caretaker → Emergency support → escalation badge',
+    demo: 'Use a flagged request without an acknowledgement and set its out-of-hours time to more than 30 minutes ago in the demo data. The head caretaker view marks it Escalated.' },
+  { id: 'R20', feature: 'F6', type: 'FR',
+    label: 'The system shall display the expected response time to a resident who submits an out-of-hours Urgent request, and warn them to call emergency services for fire, gas, or flooding.',
+    where: 'Resident → Report confirmation and request detail',
+    demo: 'Submit outside the demo hours to see the response target and emergency-services warning. After the head caretaker marks the request Urgent, open its detail to see the expected response time.' }
 ];
 
 export const traceById = Object.fromEntries(TRACE.map(r => [r.id, r]));
