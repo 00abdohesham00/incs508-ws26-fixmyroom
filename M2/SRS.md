@@ -245,17 +245,17 @@ R12 (C, F4): The system shall anonymise the resident's name and contact details 
 - Case-study trace: Known Constraint: the system stores personal data about residents
 - Prototype trace: Management → Reports → Data retention table
 
-R13 (FR, F5): The system shall produce a monthly report showing, for each urgency level, the percentage of requests resolved within the response-time target in A2.
+[deleted] R13 (FR, F5): The system shall produce a monthly report showing, for each urgency level, the percentage of requests resolved within the response-time target in A2.
 - Priority: High
 - Case-study trace: Problem bullet 4; BG4; BG2; First Question 6
 - Prototype trace: Management → Reports → monthly report table (% within target per urgency)
 
-R14 (NFR, F5): The system shall generate the monthly management report within 10 seconds when it covers up to 12 months of request data.
+[deleted] R14 (NFR, F5): The system shall generate the monthly management report within 10 seconds when it covers up to 12 months of request data.
 - Priority: Low
 - Case-study trace: BG4; Stakeholder: Ms. Kraus / management board
 - Prototype trace: Management → Reports → "Generated in … ms" bar + stress test button
 
-R15 (C, F5): The system shall leave resident names, contact details and room numbers out of all management reports.
+[deleted] R15 (C, F5): The system shall leave resident names, contact details and room numbers out of all management reports.
 - Priority: High
 - Case-study trace: Known Constraint: personal data; Stakeholder: management board
 - Prototype trace: Management → Reports → report tables + "Export CSV" button
